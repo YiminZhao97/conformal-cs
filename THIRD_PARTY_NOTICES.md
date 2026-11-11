@@ -18,12 +18,12 @@ migration.
 | WRCP | Ai and Ren, *Not all distributional shifts are equal: Fine-grained robust conformal inference*, arXiv:2402.13042; local port of the reference utility |
 | Entropy balancing | Implementation described in this project's manuscript |
 
-The MIT notices found in the supplied conditional-conformal and WRCP reference
-repositories are preserved in `licenses/`. These notices apply to their
-respective upstream components; they are not a project-wide license selection.
-The other supplied reference directories did not contain a license file in the
-inspection. Their provenance and redistribution terms need author review before
-publishing. No new license has been assigned to the research code by this draft.
+This project's original contributions are licensed under the [MIT License](LICENSE).
+Third-party components retain their respective copyright notices and license
+terms. The MIT notices supplied with the conditional-conformal and WRCP
+reference repositories are preserved in [licenses/](licenses/).
+The project license does not replace or expand upstream permissions for
+third-party code.
 
 The final manuscript title, authors, publication URL/DOI, and preferred citation
 must be supplied before adding the final `CITATION.cff`.

@@ -118,9 +118,8 @@ BibTeX entry will be added here once posted.
 
 <!-- TODO: Add the benchmark paper's arXiv link and BibTeX citation. -->
 
-## Attribution and release status
+## License and attribution
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream sources and
-included notices. A project-wide license must be supplied by the authors
-before a public release. No project-wide license
-grant is asserted by this packaging draft.
+This project is licensed under the [MIT License](LICENSE).
+Third-party components retain their respective copyright notices and license
+terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for sources and notices.

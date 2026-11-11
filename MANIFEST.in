@@ -1,4 +1,4 @@
-include README.md METHODS.md THIRD_PARTY_NOTICES.md
+include LICENSE README.md METHODS.md THIRD_PARTY_NOTICES.md
 recursive-include licenses *.txt
 recursive-include examples *.py
 recursive-include tests *.py *.json
