@@ -1,0 +1,52 @@
+include README.md METHODS.md THIRD_PARTY_NOTICES.md
+recursive-include licenses *.txt
+recursive-include examples *.py
+recursive-include tests *.py *.json
+# Explicit experiment source files exclude generated outputs.
+include experiments/README.md
+include experiments/SOURCE_MANIFEST.json
+include experiments/high_dim/README.md
+include experiments/high_dim/setting1/README.md
+include experiments/high_dim/setting1/data_generator.py
+include experiments/high_dim/setting2/README.md
+include experiments/high_dim/setting2/data_generator.py
+include experiments/high_dim/setting3/README.md
+include experiments/high_dim/setting3/data_generator.py
+include experiments/high_dim/summarize_results.py
+include experiments/low_dim/README.md
+include experiments/low_dim/setting1/README.md
+include experiments/low_dim/setting1/data_generator.py
+include experiments/low_dim/setting1/plot_ridge_recovery.py
+include experiments/low_dim/setting2/README.md
+include experiments/low_dim/setting2/data_generator.py
+include experiments/low_dim/setting3/README.md
+include experiments/low_dim/setting3/data_generator.py
+include experiments/low_dim/setting4/README.md
+include experiments/low_dim/setting4/data_generator.py
+include experiments/low_dim/setting4/run_entropy_balancing_scaled.py
+include experiments/plot_results.py
+include experiments/real_data/README.md
+include experiments/real_data/communities_and_crime/README.md
+include experiments/real_data/communities_and_crime/data/generate_benchmark_data.py
+include experiments/real_data/communities_and_crime/data/prepare_data.py
+include experiments/real_data/communities_and_crime/run_entropy_balancing_grid.py
+include experiments/real_data/communities_and_crime/summarize_results.py
+include experiments/run_cpcg_distributed.py
+include experiments/run_simulation.py
+include experiments/sensitivity_analysis/README.md
+include experiments/sensitivity_analysis/computation_time/README.md
+include experiments/sensitivity_analysis/computation_time/aggregate_results.py
+include experiments/sensitivity_analysis/computation_time/plot_computation_time.py
+include experiments/sensitivity_analysis/computation_time/run_timing.py
+include experiments/sensitivity_analysis/correlated_covariates/README.md
+include experiments/sensitivity_analysis/correlated_covariates/data_generator.py
+include experiments/sensitivity_analysis/propensity_score_model/README.md
+include experiments/sensitivity_analysis/propensity_score_model/run_propensity_score_sensitivity.py
+include experiments/sensitivity_analysis/radius/README.md
+include experiments/sensitivity_analysis/radius/run_radius_sensitivity.py
+include experiments/sensitivity_analysis/setting4_small_sample/README.md
+include experiments/sensitivity_analysis/setting4_small_sample/data_generator.py
+include experiments/settings.json
+recursive-include reproducibility *.py *.md *.json *.txt *.npz
+prune reproducibility/reports
+global-exclude *.py[cod]

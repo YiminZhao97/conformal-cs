@@ -1,0 +1,128 @@
+[
+  {
+    "source": "algorithms/cpcg_utils.py",
+    "destination": "src/conformal_cs/_legacy/cpcg_utils.py",
+    "source_sha256": "7d1942772aa6d3082530649547e5b9652134082062200b0ede3ee341bdca778a",
+    "packaged_sha256": "7d1942772aa6d3082530649547e5b9652134082062200b0ede3ee341bdca778a",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "algorithms/wrcp.py",
+    "destination": "src/conformal_cs/_legacy/wrcp.py",
+    "source_sha256": "bf6b790a2c6e613c2f19a680795cadc495be3ca28569037a1a64f662c433e2d0",
+    "packaged_sha256": "642a75424d31557f821b1bfb4ee6719be876eac770fe126c3012cd44737aa42f",
+    "changes": "Forward explicit random_state to LogisticRegressionCV; default None used by the manuscript runner is unchanged."
+  },
+  {
+    "source": "algorithms/wcp.py",
+    "destination": "src/conformal_cs/_legacy/wcp.py",
+    "source_sha256": "22e99281a5137cf0b9275b527511832789213e638f0440fc27674f0984ee078b",
+    "packaged_sha256": "f8e8f99adc2a4587d16c6062dd3f2753bb1ee28fd75eb918565422ba74ceb678",
+    "changes": "Removed unused pandas/matplotlib imports only."
+  },
+  {
+    "source": "algorithms/DRO_CP.py",
+    "destination": "src/conformal_cs/_legacy/DRO_CP.py",
+    "source_sha256": "04957139b8f4f93b79828191e935508bd9f6979292e7bd396b72a9c46d2904e0",
+    "packaged_sha256": "04957139b8f4f93b79828191e935508bd9f6979292e7bd396b72a9c46d2904e0",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "algorithms/DRP.py",
+    "destination": "src/conformal_cs/_legacy/DRP.py",
+    "source_sha256": "b308be8e50154f4a2335dd60de6bede607894ed921f6eca65e62ca686c2236a8",
+    "packaged_sha256": "b308be8e50154f4a2335dd60de6bede607894ed921f6eca65e62ca686c2236a8",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "algorithms/iso_DRL.py",
+    "destination": "src/conformal_cs/_legacy/iso_DRL.py",
+    "source_sha256": "7e57d624f5073c99288b58a436bdb87c0d45e431761aafdf520b9ea6700fcc97",
+    "packaged_sha256": "b12a24a3b6de928c626c36beee1ccf536b0c87a5d2773feeeb7c63e62407b135",
+    "changes": "Add optional optimizer random state; default None preserves the global NumPy RNG sequence used by manuscript runners."
+  },
+  {
+    "source": "algorithms/entropy_balancing.py",
+    "destination": "src/conformal_cs/_legacy/entropy_balancing.py",
+    "source_sha256": "90c77f229e60c963319ee0852c625ba68ef28de0cc7201e0a81055cda7b4bf52",
+    "packaged_sha256": "90c77f229e60c963319ee0852c625ba68ef28de0cc7201e0a81055cda7b4bf52",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/kang_schafer/run_benchmark.py",
+    "destination": "src/conformal_cs/benchmarks/run_benchmark.py",
+    "source_sha256": "1488b541a30286b0925d926e6400c8dbb74a475f2aa44021b8351fcea60ca61a",
+    "packaged_sha256": "6c3218dd5ef316bbd86f30ca0901fdfb438ba73cbabc503a2b72eec15bc6dc6c",
+    "changes": "Package-relative imports, portable default data path, warnings visible; CPCG uses an isolated backend module."
+  },
+  {
+    "source": "experiments/simulations/kang_schafer/run_cpcg_benchmark.py",
+    "destination": "src/conformal_cs/benchmarks/run_cpcg_benchmark.py",
+    "source_sha256": "43da7f80262364c2f0b250e90c3ff60b1a50c02a9b492d34e64161b89090412f",
+    "packaged_sha256": "4498e00c8c9c48a25d4a7bb8fb7fc6d740bb59cfb85f8f9e586dac6a1d4563dd",
+    "changes": "Package-relative imports, portable default data path, warnings visible; CPCG uses an isolated backend module."
+  },
+  {
+    "source": "experiments/simulations/kang_schafer/run_dro_cp_benchmark.py",
+    "destination": "src/conformal_cs/benchmarks/run_dro_cp_benchmark.py",
+    "source_sha256": "a93077deffb8a477bc9f68a6c742c36c6756b5aea60790d5a385776d6fe1715b",
+    "packaged_sha256": "cc4e9b9814f9133711827568878a81bfe69a4887c7bba67b9172a76ba9050f36",
+    "changes": "Package-relative imports, portable default data path, warnings visible; CPCG uses an isolated backend module."
+  },
+  {
+    "source": "experiments/simulations/kang_schafer/run_iso_drl_benchmark.py",
+    "destination": "src/conformal_cs/benchmarks/run_iso_drl_benchmark.py",
+    "source_sha256": "cec8a6bac8aa40fd9809b5f32f37aaff43c6c9ba2e5d22fb8d7f9724ad5e34e2",
+    "packaged_sha256": "738791978430b91ddf82f41dee3ca66e28838a0da5fa77e4eb95ced55a5c7b8f",
+    "changes": "Package-relative imports, portable default data path, warnings visible; CPCG uses an isolated backend module."
+  },
+  {
+    "source": "experiments/simulations/kang_schafer/run_wrcp_benchmark.py",
+    "destination": "src/conformal_cs/benchmarks/run_wrcp_benchmark.py",
+    "source_sha256": "16a2720adc7e412b045e34f0c77f383b307b33073db234da6b77de39547128f4",
+    "packaged_sha256": "b77938581a1bf181ddbe43078a39472f98735314fe666acd753028477b914f94",
+    "changes": "Package-relative imports, portable default data path, warnings visible; CPCG uses an isolated backend module."
+  },
+  {
+    "source": "experiments/simulations/kang_schafer/run_entropy_balancing_benchmark.py",
+    "destination": "src/conformal_cs/benchmarks/run_entropy_balancing_benchmark.py",
+    "source_sha256": "90a0d53e859c7a14ba5105ae9e779a15c5f1e0a592b2a1c1d88338f61a370206",
+    "packaged_sha256": "f045b5d9024a2154e914d07bca364e1054338784aaba05a03cf68c9f69ef203e",
+    "changes": "Package-relative imports, portable default data path, warnings visible; CPCG uses an isolated backend module."
+  },
+  {
+    "source": "experiments/simulations/kang_schafer/robust_radius_grid.py",
+    "destination": "src/conformal_cs/benchmarks/robust_radius_grid.py",
+    "source_sha256": "ae1d08834f72f789d048430d4294a72af07b2d88ea0e7ee18155ad48b7c53c3b",
+    "packaged_sha256": "ae1d08834f72f789d048430d4294a72af07b2d88ea0e7ee18155ad48b7c53c3b",
+    "changes": "Package-relative imports, portable default data path, warnings visible; CPCG uses an isolated backend module."
+  },
+  {
+    "source": "experiments/simulations/high_dim/run_entropy_balancing_adaptive_grid.py",
+    "destination": "src/conformal_cs/benchmarks/run_entropy_balancing_adaptive_grid.py",
+    "source_sha256": "7f668e8a194619930257acdc4240ec6c9c6cfa5458b7a47e086d551452ddc0cd",
+    "packaged_sha256": "7525845cfff8129923b9a9adcb6d3d516567145d8ff3bab299288a2b8a30d695",
+    "changes": "Package-relative imports only."
+  },
+  {
+    "source": "experiments/simulations/low_dim/setting1/data/data_generator.py",
+    "destination": "experiments/low_dim/setting1/data_generator.py",
+    "source_sha256": "be51e1f250387f92141ddd0de61af1180b15f0ef816ab6438c63870b534cb633",
+    "packaged_sha256": "be51e1f250387f92141ddd0de61af1180b15f0ef816ab6438c63870b534cb633",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/low_dim/setting3/data/data_generator.py",
+    "destination": "experiments/low_dim/setting3/data_generator.py",
+    "source_sha256": "fe81364bd6846c7babe9f05002dad66a404548745045ff5c5c870e1550bf60b4",
+    "packaged_sha256": "fe81364bd6846c7babe9f05002dad66a404548745045ff5c5c870e1550bf60b4",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/high_dim/setting1/data/data_generator.py",
+    "destination": "experiments/high_dim/setting1/data_generator.py",
+    "source_sha256": "5f27dc69071215d14c9ca1cf69afab96c843f1671e1e08531fd47c8817660908",
+    "packaged_sha256": "5f27dc69071215d14c9ca1cf69afab96c843f1671e1e08531fd47c8817660908",
+    "changes": "Byte-for-byte copy."
+  }
+]

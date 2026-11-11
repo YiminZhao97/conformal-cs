@@ -1,0 +1,163 @@
+[
+  {
+    "source": "experiments/simulations/low_dim/setting1/data/data_generator.py",
+    "destination": "experiments/low_dim/setting1/data_generator.py",
+    "source_sha256": "be51e1f250387f92141ddd0de61af1180b15f0ef816ab6438c63870b534cb633",
+    "packaged_sha256": "be51e1f250387f92141ddd0de61af1180b15f0ef816ab6438c63870b534cb633",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/low_dim/setting2/data/data_generator.py",
+    "destination": "experiments/low_dim/setting2/data_generator.py",
+    "source_sha256": "0fc963efc5b050b2d2add2880402e1762906be8db13ab9f99aae8fd277acf7a5",
+    "packaged_sha256": "0fc963efc5b050b2d2add2880402e1762906be8db13ab9f99aae8fd277acf7a5",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/low_dim/setting3/data/data_generator.py",
+    "destination": "experiments/low_dim/setting3/data_generator.py",
+    "source_sha256": "fe81364bd6846c7babe9f05002dad66a404548745045ff5c5c870e1550bf60b4",
+    "packaged_sha256": "fe81364bd6846c7babe9f05002dad66a404548745045ff5c5c870e1550bf60b4",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/low_dim/setting4/data/data_generator.py",
+    "destination": "experiments/sensitivity_analysis/setting4_small_sample/data_generator.py",
+    "source_sha256": "0e9ef1f30de01418d79803c3a6c72f23c2b076e4e527ba05af42aa4681dfd8ff",
+    "packaged_sha256": "0e9ef1f30de01418d79803c3a6c72f23c2b076e4e527ba05af42aa4681dfd8ff",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/low_dim/setting4_large_sample/data/data_generator.py",
+    "destination": "experiments/low_dim/setting4/data_generator.py",
+    "source_sha256": "c1af22cb196147a727529cad073031383d486ff8fda592596600431241794ddf",
+    "packaged_sha256": "c1af22cb196147a727529cad073031383d486ff8fda592596600431241794ddf",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/low_dim/setting8/data/data_generator.py",
+    "destination": "experiments/sensitivity_analysis/correlated_covariates/data_generator.py",
+    "source_sha256": "3d1f68d7b4d3fa08484a5b36b2902c60e50d9e41b3e487d5109fff793259d4db",
+    "packaged_sha256": "3d1f68d7b4d3fa08484a5b36b2902c60e50d9e41b3e487d5109fff793259d4db",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/high_dim/setting1/data/data_generator.py",
+    "destination": "experiments/high_dim/setting1/data_generator.py",
+    "source_sha256": "5f27dc69071215d14c9ca1cf69afab96c843f1671e1e08531fd47c8817660908",
+    "packaged_sha256": "5f27dc69071215d14c9ca1cf69afab96c843f1671e1e08531fd47c8817660908",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/high_dim/setting2/data/data_generator.py",
+    "destination": "experiments/high_dim/setting2/data_generator.py",
+    "source_sha256": "a3b7e84908a6c92fbd44f19fb39158de43a8189729f2f575e3ad4b4f860854a1",
+    "packaged_sha256": "a3b7e84908a6c92fbd44f19fb39158de43a8189729f2f575e3ad4b4f860854a1",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/high_dim/setting3/data/data_generator.py",
+    "destination": "experiments/high_dim/setting3/data_generator.py",
+    "source_sha256": "857e9d8e56ffdaf3c4872e1f0564ad5f2e39aee1fec7c318c9666d2acfd44d66",
+    "packaged_sha256": "857e9d8e56ffdaf3c4872e1f0564ad5f2e39aee1fec7c318c9666d2acfd44d66",
+    "changes": "Byte-for-byte copy."
+  },
+  {
+    "source": "experiments/simulations/low_dim/sensitivity_analysis_propensity_score_model/run_propensity_score_sensitivity.py",
+    "destination": "experiments/sensitivity_analysis/propensity_score_model/run_propensity_score_sensitivity.py",
+    "source_sha256": "d6812c37cfede3f0ef5e43a00598979821ab1d2943a527a8f24d21b4354fcc9d",
+    "packaged_sha256": "01a7d842401f60d18a079037b22577af70d43c619628337dc720eb41179ae396",
+    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable."
+  },
+  {
+    "source": "experiments/simulations/low_dim/computation_time/aggregate_results.py",
+    "destination": "experiments/sensitivity_analysis/computation_time/aggregate_results.py",
+    "source_sha256": "01a804e036148270baf54147def88ca99d5aae50e1d1e82cf90a38bec6830615",
+    "packaged_sha256": "740875cf3884d390c6a8dd5352f4e035a5fc9bc31ed0a241417890a02b2486d5",
+    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable."
+  },
+  {
+    "source": "experiments/simulations/low_dim/computation_time/plot_computation_time.py",
+    "destination": "experiments/sensitivity_analysis/computation_time/plot_computation_time.py",
+    "source_sha256": "5cbcad1d08db118ce1a02de07abda486d71bd8efda98663b267a3f1b4e3cc597",
+    "packaged_sha256": "5cbcad1d08db118ce1a02de07abda486d71bd8efda98663b267a3f1b4e3cc597",
+    "changes": "Portable package imports and paths; see source for CLI changes."
+  },
+  {
+    "source": "experiments/simulations/low_dim/computation_time/run_timing.py",
+    "destination": "experiments/sensitivity_analysis/computation_time/run_timing.py",
+    "source_sha256": "1f646f84b4619c0a891812b2e181d9bde0d618a1f7fdb18ad7c33f793027ffc9",
+    "packaged_sha256": "ed834911fd5ffa0ea2988c729bac126016b92ae5f7970fa4d38e0d70d3593464",
+    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable."
+  },
+  {
+    "source": "sensitivity_analysis/radius/run_radius_sensitivity.py",
+    "destination": "experiments/sensitivity_analysis/radius/run_radius_sensitivity.py",
+    "source_sha256": "b75092d5bbd68d099ffd952b39efee083f0ae8291743b868eb6f9f5c46a3ba60",
+    "packaged_sha256": "c33fb7a6217a819ae3acc20987360ca7c6aaa218e704bcefe0e90039770fb964",
+    "changes": "Portable package imports and paths. Defaults match paper Setting 3 and its six-radius grid. WRCP delegates to the main benchmark to preserve its per-radius propensity refits and RNG sequence. Record the actual CLI input path."
+  },
+  {
+    "source": "experiments/real_data/communities_and_crime/run_entropy_balancing_grid.py",
+    "destination": "experiments/real_data/communities_and_crime/run_entropy_balancing_grid.py",
+    "source_sha256": "32706b28d370dd69b81ace1ae8af1a0b0b1fec1462953bd49c6d0ca2d9e6aa13",
+    "packaged_sha256": "29ceb903fa6a76b91d6322d2dab0e673e06bfd5e9fac86e674223b77ed02db9d",
+    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable."
+  },
+  {
+    "source": "experiments/real_data/communities_and_crime/summarize_results.py",
+    "destination": "experiments/real_data/communities_and_crime/summarize_results.py",
+    "source_sha256": "ce60997f45f1578bca2ff84f01978e6ed58dc99deecde4721eb5e16a5b4dd009",
+    "packaged_sha256": "ce60997f45f1578bca2ff84f01978e6ed58dc99deecde4721eb5e16a5b4dd009",
+    "changes": "Portable package imports and paths; see source for CLI changes."
+  },
+  {
+    "source": "experiments/real_data/communities_and_crime/data/generate_benchmark_data.py",
+    "destination": "experiments/real_data/communities_and_crime/data/generate_benchmark_data.py",
+    "source_sha256": "de1d240b56feaf8fd6d30367fe26303b639f933663620931abe49612b1d4d053",
+    "packaged_sha256": "de1d240b56feaf8fd6d30367fe26303b639f933663620931abe49612b1d4d053",
+    "changes": "Portable package imports and paths; see source for CLI changes."
+  },
+  {
+    "source": "experiments/real_data/communities_and_crime/data/prepare_data.py",
+    "destination": "experiments/real_data/communities_and_crime/data/prepare_data.py",
+    "source_sha256": "83b64c79b56ef8bebf6941d8af966793d15e7cfef54d181b9cf1b0d01fe9c253",
+    "packaged_sha256": "83b64c79b56ef8bebf6941d8af966793d15e7cfef54d181b9cf1b0d01fe9c253",
+    "changes": "Portable package imports and paths; see source for CLI changes."
+  },
+  {
+    "source": "experiments/simulations/low_dim/setting4_large_sample/run_entropy_balancing_scaled.py",
+    "destination": "experiments/low_dim/setting4/run_entropy_balancing_scaled.py",
+    "source_sha256": "b53c5113cdd0f3737ebcd3a234f5fd578c5534f063d079a40da49584a527fdf8",
+    "packaged_sha256": "95889e9c4c4f2ee7d5dc1345f4b20c1c02ada62a2ed049e420a93b3757b0b4ba",
+    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable."
+  },
+  {
+    "source": "experiments/simulations/kang_schafer/run_cpcg_distributed.py",
+    "destination": "experiments/run_cpcg_distributed.py",
+    "source_sha256": "18bc79b78f6ddcdf08d074b75444c84e4c52d2063898670ba84a38c4a87ac323",
+    "packaged_sha256": "13b53fbf046d9ae96e7da09267735182fc86175a97b7cd3e446ee75df77bda95",
+    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable."
+  },
+  {
+    "source": "experiments/simulations/high_dim/summarize_results.py",
+    "destination": "experiments/high_dim/summarize_results.py",
+    "source_sha256": "39c9bc511932e044d15f37026a454d937a63f0324759daac621dee6866083bbe",
+    "packaged_sha256": "dd88fcd7cca181d75928e598ebcd6d11147b36fa17b78d016a8785b3096ba3dd",
+    "changes": "Portable package imports and paths; see source for CLI changes. Removed the non-paper oracle EB summary branch."
+  },
+  {
+    "source": "experiments/simulations/kang_schafer/plot_results.py",
+    "destination": "experiments/plot_results.py",
+    "source_sha256": "f4ce061f2bb322416280c2814fa9e1a5d076e9700ec5209e9d30b303a564b0aa",
+    "packaged_sha256": "f4ce061f2bb322416280c2814fa9e1a5d076e9700ec5209e9d30b303a564b0aa",
+    "changes": "Portable package imports and paths; see source for CLI changes."
+  },
+  {
+    "source": "experiments/simulations/low_dim/setting1/plot_ridge_recovery.py",
+    "destination": "experiments/low_dim/setting1/plot_ridge_recovery.py",
+    "source_sha256": "cd414c44a288c0f4cca24ad27c67e2162f213e2d886222a469680fd5401595a1",
+    "packaged_sha256": "cd414c44a288c0f4cca24ad27c67e2162f213e2d886222a469680fd5401595a1",
+    "changes": "Portable package imports and paths; see source for CLI changes."
+  }
+]

@@ -1,0 +1,27 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.9', '3.12']
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      LOKY_MAX_CPU_COUNT: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -c reproducibility/constraints.txt '.[all,experiments,dev]'
+      - run: python -m pytest
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: >-
+          python reproducibility/verify_results.py
+          --cases low_dim_setting1_rep0 high_dim_setting1_rep0
+          --methods dro_cp iso_drl wrcp entropy entropy_adaptive
+          --report reproducibility/reports/ci.json

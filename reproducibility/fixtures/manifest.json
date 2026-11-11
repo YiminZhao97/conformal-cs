@@ -1,0 +1,763 @@
+{
+  "description": "Unmodified selected replications and archived outputs; no recomputed expectations.",
+  "cases": [
+    {
+      "name": "low_dim_setting1_rep0",
+      "setting": "low_dim/setting1",
+      "index": 0,
+      "seed": 42,
+      "n_test": 2000,
+      "data_sha256": "66ef28a2bb76ea0f28fe0a5f8530a1c81455d67dccd62336b742aee3c30f2679",
+      "groups": {
+        "core": {
+          "alpha": 0.1,
+          "expected_sha256": "1a235e7b18abf0890da795d78fd7003324eac4f1d4931a805f1259ee460ebd70"
+        },
+        "cpcg": {
+          "alpha": 0.1,
+          "expected_sha256": "63fe565ffe892665f75405e7456b242b9bf1998322b097d7ae1172e13b7b923c"
+        },
+        "dro_cp": {
+          "alpha": 0.1,
+          "expected_sha256": "6d8563ab4817df584c83d21f1b790e89318dce47182e5471a31e872a084f373a",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "chi2",
+          "delta": 0.2
+        },
+        "iso_drl": {
+          "alpha": 0.1,
+          "expected_sha256": "35ad4c818d62f6af84f6b7d81d6677952d698aab0a061722151a695418c03372",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl",
+          "iso_mode": "density_ratio",
+          "risk_fraction": 0.5
+        },
+        "wrcp": {
+          "alpha": 0.1,
+          "expected_sha256": "8a6672f0e4a1366fb4a0fbf3287a4788dc7358808edb3e25f4f7baa716dbb02b",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl"
+        },
+        "entropy": {
+          "alpha": 0.1,
+          "expected_sha256": "f82578fda6b0cebd1e3b5404a325fcb1aca7b4e2aedac64b8a2af6484495cff6",
+          "moment": "both",
+          "K": 10,
+          "balance_tol": 0.0
+        }
+      }
+    },
+    {
+      "name": "low_dim_setting1_rep1",
+      "setting": "low_dim/setting1",
+      "index": 1,
+      "seed": 43,
+      "n_test": 2000,
+      "data_sha256": "c67d1ea10980dd46357b08535fafc6a87481c6fffddd353d31ec2f089a193fff",
+      "groups": {
+        "core": {
+          "alpha": 0.1,
+          "expected_sha256": "c9a15f1f3110b4473ce11712d63c92b326cdb1ef1d784d5e5fbb767b081fa665"
+        },
+        "cpcg": {
+          "alpha": 0.1,
+          "expected_sha256": "090726e085db2448395b241312df461f1bec1ecfc7e41b2cd28362a799aa5852"
+        },
+        "dro_cp": {
+          "alpha": 0.1,
+          "expected_sha256": "270eac63712220ddb1dccbd2d3217bd0137ebb8e648d050d086bda7fa2d1c2ee",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "chi2",
+          "delta": 0.2
+        },
+        "iso_drl": {
+          "alpha": 0.1,
+          "expected_sha256": "e5c881f7daf5f3b94d577c12de8abbe96e24d5ddd95fa66838e105cf405f60c3",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl",
+          "iso_mode": "density_ratio",
+          "risk_fraction": 0.5
+        },
+        "wrcp": {
+          "alpha": 0.1,
+          "expected_sha256": "6d1af4d2e93f3228995f94e151530d6b2900c421c1ad7c6d4251391ca257c7fc",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl"
+        },
+        "entropy": {
+          "alpha": 0.1,
+          "expected_sha256": "f3688d6fcfc1565103b1836b5ed3bb2d1cd0fbe009ecd4c818fc9ce00029839f",
+          "moment": "both",
+          "K": 10,
+          "balance_tol": 0.0
+        }
+      }
+    },
+    {
+      "name": "low_dim_setting1_rep2",
+      "setting": "low_dim/setting1",
+      "index": 2,
+      "seed": 44,
+      "n_test": 2000,
+      "data_sha256": "3307e940f30c6ad322f92f1b2ae7e4ead1059894d7c7e0307783375dabaf6baa",
+      "groups": {
+        "core": {
+          "alpha": 0.1,
+          "expected_sha256": "b828686821e504ca603807b2a0e379a301de7887f37c670d270aea64712c4f97"
+        },
+        "cpcg": {
+          "alpha": 0.1,
+          "expected_sha256": "1b7af4e8193496b36424393f3fe731b6a008044aa06f0c2322e55e0413eeed0b"
+        },
+        "dro_cp": {
+          "alpha": 0.1,
+          "expected_sha256": "9e7660bfbb2c22b5b39c5c969b8ddc936e74b2be9c20f8db0356ccd4db1ab89e",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "chi2",
+          "delta": 0.2
+        },
+        "iso_drl": {
+          "alpha": 0.1,
+          "expected_sha256": "e370720db040afa8f26e4911570cdeb3fb9a8f4dcbd8a35554ff323a1b0f957d",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl",
+          "iso_mode": "density_ratio",
+          "risk_fraction": 0.5
+        },
+        "wrcp": {
+          "alpha": 0.1,
+          "expected_sha256": "5c3b42beefa090fa9f6a815043050f654d8670c6e95152ff7f32b28cf5b99076",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl"
+        },
+        "entropy": {
+          "alpha": 0.1,
+          "expected_sha256": "fe4307c0b27a585893c1be05278293c21c45f06cc206c0198546672ea03738ed",
+          "moment": "both",
+          "K": 10,
+          "balance_tol": 0.0
+        }
+      }
+    },
+    {
+      "name": "low_dim_setting3_rep0",
+      "setting": "low_dim/setting3",
+      "index": 0,
+      "seed": 42,
+      "n_test": 2000,
+      "data_sha256": "bc972bb498da5a06ed040343aeb0b92f9b2a1e371d7c4f75a47ed730b314e821",
+      "groups": {
+        "core": {
+          "alpha": 0.1,
+          "expected_sha256": "74692f733a5b3631b8f28637834cbb0def04a9fca3a7672270205e1e497e1d9e"
+        },
+        "cpcg": {
+          "alpha": 0.1,
+          "expected_sha256": "884fcf111dfc993d28088d3a1e548019184e33ce6e729f337643ddb6390be3d4"
+        },
+        "dro_cp": {
+          "alpha": 0.1,
+          "expected_sha256": "18a3608c7397b80074f30e4739197dfbf78e308f0ca0993100c1de9faadc4c92",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "chi2",
+          "delta": 0.2
+        },
+        "iso_drl": {
+          "alpha": 0.1,
+          "expected_sha256": "f71f9274858aa44e78806bf4b3f8957c461e62d5e83aacb74e6893872d602342",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl",
+          "iso_mode": "density_ratio",
+          "risk_fraction": 0.5
+        },
+        "wrcp": {
+          "alpha": 0.1,
+          "expected_sha256": "0032a8090007f0a4b53b97dce27783694634ccf0bed319cd893df7e6f0f0ec6e",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl"
+        },
+        "entropy": {
+          "alpha": 0.1,
+          "expected_sha256": "ccbd81b53b275f0b631cb549c62f6e23bc94424a6eb5d161cfe61aecfd9307d8",
+          "moment": "both",
+          "K": 10,
+          "balance_tol": 0.0
+        }
+      }
+    },
+    {
+      "name": "low_dim_setting3_rep1",
+      "setting": "low_dim/setting3",
+      "index": 1,
+      "seed": 43,
+      "n_test": 2000,
+      "data_sha256": "9b60f19ed133fb43399030846a25c73d7c8edd6e5dc5eed42b6ca16e1af264bf",
+      "groups": {
+        "core": {
+          "alpha": 0.1,
+          "expected_sha256": "b7aab513a67dbc21ed2f5cb4995cc59db4313c7c0caee9fe43e18ef94f1654b0"
+        },
+        "cpcg": {
+          "alpha": 0.1,
+          "expected_sha256": "c691b15eb4e9235a692f095518201d3884ea64fb8a613f64d567d24747fb19ac"
+        },
+        "dro_cp": {
+          "alpha": 0.1,
+          "expected_sha256": "a9cd66720642fdecf351c91710988459534f91a1505bb8d58d0847979addee35",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "chi2",
+          "delta": 0.2
+        },
+        "iso_drl": {
+          "alpha": 0.1,
+          "expected_sha256": "106141298f5bc5415e213124deea26074b31c31d94f86e287fb5caece8e412de",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl",
+          "iso_mode": "density_ratio",
+          "risk_fraction": 0.5
+        },
+        "wrcp": {
+          "alpha": 0.1,
+          "expected_sha256": "4cdfc8c736b35829fe5c558ce380f39a3b80c8bd4a7addd2a418fa69cacfd734",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl"
+        },
+        "entropy": {
+          "alpha": 0.1,
+          "expected_sha256": "eea26535c0f71d6ce4a543ff4ac0032b93c2687fc0975082e238f17d47de5778",
+          "moment": "both",
+          "K": 10,
+          "balance_tol": 0.0
+        }
+      }
+    },
+    {
+      "name": "low_dim_setting3_rep2",
+      "setting": "low_dim/setting3",
+      "index": 2,
+      "seed": 44,
+      "n_test": 2000,
+      "data_sha256": "41afa0266979c9bb9e96b43aed5181b44b49ba9ce01d91c09a6bf3478242c869",
+      "groups": {
+        "core": {
+          "alpha": 0.1,
+          "expected_sha256": "d37dccd3423531689b2115a285269f6a628216cba8192b1acaefdc15fd5a6ba0"
+        },
+        "cpcg": {
+          "alpha": 0.1,
+          "expected_sha256": "179eadd05f75ce7b79b5384b10bf9bee5f07fd417f583251d9f86e5884757c48"
+        },
+        "dro_cp": {
+          "alpha": 0.1,
+          "expected_sha256": "95eee29d71df7db9ed2530c07edb80b9f2eb3696ef8c96838f66a493e436ecae",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "chi2",
+          "delta": 0.2
+        },
+        "iso_drl": {
+          "alpha": 0.1,
+          "expected_sha256": "8a7a17036b3a7103547720021fe2351a417dee661efccaccdc9bca9303fadbf3",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl",
+          "iso_mode": "density_ratio",
+          "risk_fraction": 0.5
+        },
+        "wrcp": {
+          "alpha": 0.1,
+          "expected_sha256": "66877b5b0bcccfecbb69928763a33f2fa8e3e0a296504edbcaf5bf539541e8f6",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl"
+        },
+        "entropy": {
+          "alpha": 0.1,
+          "expected_sha256": "43edd85e43ea5eab074f9ec3ef57fc34c82e2e74500586aba0c9e4b4ba03fca1",
+          "moment": "both",
+          "K": 10,
+          "balance_tol": 0.0
+        }
+      }
+    },
+    {
+      "name": "high_dim_setting1_rep0",
+      "setting": "high_dim/setting1",
+      "index": 0,
+      "seed": 42,
+      "n_test": 200,
+      "data_sha256": "52892aa7387af975d87fb43d3b7e4c4b595b9dd9270ca98ace9ad89b3043c934",
+      "groups": {
+        "core": {
+          "alpha": 0.1,
+          "expected_sha256": "e822bb1de806d224a92ddd0cf65fd650f0c1d652a08b32f9dfa729f4f3045d72"
+        },
+        "cpcg": {
+          "alpha": 0.1,
+          "expected_sha256": "e865425160e5932997a85edd0fa8812a162a2791d5c16abde4367850d4c8def5"
+        },
+        "dro_cp": {
+          "alpha": 0.1,
+          "expected_sha256": "6dc7a417900f5b0240eaf965e18612786223f58097d4f2654777121e398a5106",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "chi2",
+          "delta": 0.2
+        },
+        "iso_drl": {
+          "alpha": 0.1,
+          "expected_sha256": "eefda10c7a0c049a1f24f7a9e1b512c9adc11aa096b3c931ac670652babd21e4",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl",
+          "iso_mode": "density_ratio",
+          "risk_fraction": 0.5
+        },
+        "wrcp": {
+          "alpha": 0.1,
+          "expected_sha256": "c63352781cdd788949989a05c5ce3770b2111685feff027955ae8b2ae6e1542b",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl"
+        },
+        "entropy_adaptive": {
+          "alpha": 0.1,
+          "expected_sha256": "31e4f506246dfd33c793c02de2b2af299920ab255edb2d17f9faff982ddb7f8c",
+          "moment": "both",
+          "K": 10,
+          "balance_tol_grid": [
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95,
+            1.0,
+            1.2,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.3
+          ]
+        }
+      }
+    },
+    {
+      "name": "high_dim_setting1_rep1",
+      "setting": "high_dim/setting1",
+      "index": 1,
+      "seed": 43,
+      "n_test": 200,
+      "data_sha256": "23db0cfbd49532e53a80efdaef5a6d5e71d24392f8a20bd5c1543396eeecb817",
+      "groups": {
+        "core": {
+          "alpha": 0.1,
+          "expected_sha256": "bf209878292c8b24644408a611ae329a7eb6a92c4754f9e067c5b2cf61736873"
+        },
+        "cpcg": {
+          "alpha": 0.1,
+          "expected_sha256": "83005e0e9a1babde12272fb7b81a410361346f636105d8aa41f00c483119de64"
+        },
+        "dro_cp": {
+          "alpha": 0.1,
+          "expected_sha256": "5b84d75840df310750f2907df07da0948ee4faffce5ce1a04c971c94f2586cf5",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "chi2",
+          "delta": 0.2
+        },
+        "iso_drl": {
+          "alpha": 0.1,
+          "expected_sha256": "b91addac0d7850c9da0005d199c0f7ef5976bc13af2d5a8333054d2711df2165",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl",
+          "iso_mode": "density_ratio",
+          "risk_fraction": 0.5
+        },
+        "wrcp": {
+          "alpha": 0.1,
+          "expected_sha256": "26160d0c04dfee483cb5b24534529e8783fd7e9d288b1082f64da95a345e9b57",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl"
+        },
+        "entropy_adaptive": {
+          "alpha": 0.1,
+          "expected_sha256": "ccbc3ce38e0bf185204637faad660f1e973e874dd0c21efa265e7f3e91444f2d",
+          "moment": "both",
+          "K": 10,
+          "balance_tol_grid": [
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95,
+            1.0,
+            1.2,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.3
+          ]
+        }
+      }
+    },
+    {
+      "name": "high_dim_setting1_rep2",
+      "setting": "high_dim/setting1",
+      "index": 2,
+      "seed": 44,
+      "n_test": 200,
+      "data_sha256": "8b6668f5ab4af59e867f88b0d5fdd4ac9c6b0e4cac77fa73b3877262b959f362",
+      "groups": {
+        "core": {
+          "alpha": 0.1,
+          "expected_sha256": "02f05f72ee6cc61ad0e9965842bc52839f36302db350a89ff22b67cfe2f16083"
+        },
+        "cpcg": {
+          "alpha": 0.1,
+          "expected_sha256": "3eb1ea09fa2685d5eb317f6ae2a45a5765bed5bdeefdf9f48cd081fafe562a5d"
+        },
+        "dro_cp": {
+          "alpha": 0.1,
+          "expected_sha256": "1375df4b49db362dd57836e1a0541d03c0ba9620895311349e25a4e33fe6a880",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "chi2",
+          "delta": 0.2
+        },
+        "iso_drl": {
+          "alpha": 0.1,
+          "expected_sha256": "76d0e129995bbe562e1810b8cf5aede159519f3895ca13d11e95b170b5ffddb8",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl",
+          "iso_mode": "density_ratio",
+          "risk_fraction": 0.5
+        },
+        "wrcp": {
+          "alpha": 0.1,
+          "expected_sha256": "ad00c59c3d088d33d780f22de7b7a3efcdc7cbd716a4988ca09e41819c97f903",
+          "fixed_rhos": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.05
+          ],
+          "divergence": "kl"
+        },
+        "entropy_adaptive": {
+          "alpha": 0.1,
+          "expected_sha256": "e4cf1e8725f2ba8e6148ac86cbb4b02bc49975ca5b5bb549cf33663030fa7e3a",
+          "moment": "both",
+          "K": 10,
+          "balance_tol_grid": [
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95,
+            1.0,
+            1.2,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.3
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "experiments/simulations/low_dim/setting1/data/simulation_datasets.pkl",
+      "sha256": "0f91358d69feeb72e8300439c62bd20142707a89a6848f11aaa564ddef28ee5e",
+      "replications": 500
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting1/res/benchmark_results.npy",
+      "sha256": "8d9ca778db16d835af482f34c192237ac56241f25a7107effe83470899756ec8"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting1/res/cpcg_benchmark_results.npy",
+      "sha256": "0d182a1fd079aa1f7e49b771e89cc373cf935041fb35d85f432b504b15bd4418"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting1/res/dro_cp_benchmark_results.npy",
+      "sha256": "522638ddad2d6f71db088e9a85cc037691753500802783f77077032a12a4d3a6"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting1/res/iso_drl_benchmark_results.npy",
+      "sha256": "4b9de0bd54de2aa0bcd48aaa44f2fbe8c2f649cb9b0cc00f93c4eee01792bcff"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting1/res/wrcp_benchmark_results.npy",
+      "sha256": "7334cc9ab1174bdf8c144a13ff7d6d330abed5e418a6baec395ea5c31919e227"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting1/res/entropy_balancing_benchmark_results.npy",
+      "sha256": "c677e6a2e108cb422a33a360f81eeba51d047dd51b9701ea9500b814818e220d"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting3/data/simulation_datasets.pkl",
+      "sha256": "024108c3b8b8debd5dc5360585ff6a709c1b2afab6427bd10662f7d4f4e37d7d",
+      "replications": 500
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting3/res/benchmark_results.npy",
+      "sha256": "9ec4b5fb63e545b0c79bb2c826808f130ca1170f5cfd748cbd98f54881f5c793"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting3/res/cpcg_benchmark_results.npy",
+      "sha256": "78971d3a4e21dd50be582ba93e6756642d392f92197f84c68fcfdfb566b04041"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting3/res/dro_cp_benchmark_results.npy",
+      "sha256": "9ac7ed96a9c0e65b9592f8e68287b7e3caf25dbaf1ef7f3fb85aab805fdf4503"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting3/res/iso_drl_benchmark_results.npy",
+      "sha256": "5a325ab574195abc338e2656eccdc23ec0c4f407b8397679997bcb90e7ddda82"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting3/res/wrcp_benchmark_results.npy",
+      "sha256": "54ab6cab7a2a3bef7f658646f719b261606df326c0f22d99f6bf4547c8e42e8f"
+    },
+    {
+      "path": "experiments/simulations/low_dim/setting3/res/entropy_balancing_benchmark_results.npy",
+      "sha256": "38e170c6d857a2214f23e12b1b86c580947aedd06bf68f02c0f29f2e2341c952"
+    },
+    {
+      "path": "experiments/simulations/high_dim/setting1/data/simulation_datasets.pkl",
+      "sha256": "d1d7eb574a7872beff930d4d5957b40089204d57cd721b93d37b9ad5c1f1cc05",
+      "replications": 500
+    },
+    {
+      "path": "experiments/simulations/high_dim/setting1/res/benchmark_results.npy",
+      "sha256": "0cea2d6e50fd71a6a1b82ae2d5ec977eb9464518a9243672874a01679d8860f8"
+    },
+    {
+      "path": "experiments/simulations/high_dim/setting1/res/cpcg_benchmark_results.npy",
+      "sha256": "05c773f950d74b65d19e5d510b1a50e569c4d80e6d4c20c568bb2a7c3b075465"
+    },
+    {
+      "path": "experiments/simulations/high_dim/setting1/res/dro_cp_benchmark_results.npy",
+      "sha256": "34dd93844d68cfcfd376c8529e38533a6ef7d8c970b6888c8dca536b05fb77f3"
+    },
+    {
+      "path": "experiments/simulations/high_dim/setting1/res/iso_drl_benchmark_results.npy",
+      "sha256": "09b7cc5ec2b2c39863fd718cde047027d83172b438e1f62521153df7d624ed79"
+    },
+    {
+      "path": "experiments/simulations/high_dim/setting1/res/wrcp_benchmark_results.npy",
+      "sha256": "8434aa09dc6f7cf087375a9cbb23115f059533c6c8d8cda2eacfc36499f51d37"
+    },
+    {
+      "path": "experiments/simulations/high_dim/setting1/res/entropy_balancing_tolerance_grid_results.npy",
+      "sha256": "ac92273babf1a2c84ea8baa790340ca25fd2edc632b125cf62e1f9941cb8c0bb"
+    }
+  ]
+}
