@@ -13,6 +13,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 from conformal_cs.benchmarks.run_entropy_balancing_benchmark import run_benchmark  # noqa: E402
+from conformal_cs._legacy.entropy_balancing import QUANTILE_METHOD
 
 
 BALANCE_TOL_GRID = tuple(0.16 + 0.02 * index for index in range(10))
@@ -70,6 +71,8 @@ def run_grid(
     output_path = result_dir / OUTPUT_FILENAME
     if output_path.exists():
         results = np.load(output_path, allow_pickle=True).item()
+        if results.get("quantile_method") != QUANTILE_METHOD:
+            raise ValueError("Saved EB results use a different quantile convention; choose a new result directory")
         saved_grid = tuple(float(value) for value in results["balance_tol_grid"])
         if saved_grid != tolerances:
             raise ValueError(
@@ -83,7 +86,7 @@ def run_grid(
         {
             "alpha": float(metadata["alpha"]),
             "moment": "both",
-            "K": 10,
+            "quantile_method": QUANTILE_METHOD,
             "balance_tol_grid": list(tolerances),
             "selection_rule": (
                 "smallest grid tolerance with optimal solver status and zero "
@@ -106,7 +109,6 @@ def run_grid(
             alpha=float(metadata["alpha"]),
             prop_train=0.5,
             moment="both",
-            K=10,
             balance_tol=float(tolerance),
             n_jobs=n_jobs,
             method_key=prefix,

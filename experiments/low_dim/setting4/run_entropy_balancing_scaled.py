@@ -1,7 +1,7 @@
 """Rerun Setting 4 large-sample EB with equivalent scaled moment features.
 
 The affine transform improves numerical conditioning while preserving exact
-balance of the span {1, X, X^2} and all Euclidean K-NN rankings. Optimization
+balance of the span {1, X, X^2}. Optimization
 uses equality constraints (``balance_tol=0``). A result is published only when
 the normalized weights achieve both transformed and original moments within
 ``FINAL_MOMENT_TOL`` in every one of the 500 replications.
@@ -32,9 +32,9 @@ from sklearn.linear_model import Ridge
 ROOT = Path(str(_REPOSITORY_ROOT))
 from conformal_cs._legacy.entropy_balancing import (  # noqa: E402
     entropy_balancing_weights,
-    knn_test_masses,
+    QUANTILE_METHOD,
     moment_features,
-    weighted_quantile_with_infinity,
+    weighted_quantile,
 )
 
 
@@ -43,7 +43,6 @@ SCALE = 9.5
 FINAL_MOMENT_TOL = 1e-6
 PROP_TRAIN = 0.5
 MOMENT = "both"
-K = 10
 ALPHA = 0.1
 METHOD_KEY = "entropy_balancing_both"
 
@@ -214,15 +213,8 @@ def benchmark_one(dataset):
         raw_max = solution["raw_max"]
         raw_mean = solution["raw_mean"]
 
-    test_masses = knn_test_masses(x_cal_scaled, x_test_scaled, weights, K=K)
-    augmented_scores = np.append(scores, np.inf)
-    cutoffs = np.empty(len(x_test), dtype=float)
-    for index, test_mass in enumerate(test_masses):
-        cutoffs[index] = weighted_quantile_with_infinity(
-            augmented_scores,
-            np.append(weights, test_mass),
-            ALPHA,
-        )
+    cutoff = weighted_quantile(scores, weights, ALPHA)
+    cutoffs = np.full(len(x_test), cutoff, dtype=float)
 
     predictions = model.predict(x_test)
     lower = predictions - cutoffs
@@ -280,7 +272,7 @@ def _collect(rows, metadata):
         "ridge_intercept": [row["ridge_intercept"] for row in rows],
         "alpha": float(metadata["alpha"]),
         "moment": MOMENT,
-        "K": K,
+        "quantile_method": QUANTILE_METHOD,
         "balance_tol": 0.0,
         "final_moment_tolerance": FINAL_MOMENT_TOL,
         "balance_transform": {
@@ -288,8 +280,7 @@ def _collect(rows, metadata):
             "center": CENTER,
             "scale": SCALE,
             "reason": (
-                "Equivalent preconditioning for exact first/second moments; "
-                "preserves Euclidean K-NN rankings"
+                "Equivalent preconditioning for exact first/second moments"
             ),
         },
         "method_key": key,

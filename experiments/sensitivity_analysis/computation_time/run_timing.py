@@ -84,7 +84,6 @@ ISO_F_DIV = "kl"
 ISO_MODE = "density_ratio"
 ISO_RISK_FRACTION = 0.5
 EB_MOMENT = "both"
-EB_K = 10
 EB_BALANCE_TOL = 0.0
 
 
@@ -353,7 +352,6 @@ def run_entropy_balancing(dataset: Dict, alpha: float):
         split["y_cal"],
         split["x_test"],
         alpha=alpha,
-        K=EB_K,
         moment=EB_MOMENT,
         balance_tol=EB_BALANCE_TOL,
         return_info=True,

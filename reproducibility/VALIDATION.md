@@ -51,7 +51,7 @@ cover independent reference values, persisted-data generation, the paper’s
 entropy configurations, catalog access, provenance, and output protection.
 These checks do not expand the nine archived method-replay cases above.
 
-The current suite passes 45 tests on Python 3.9 and Python 3.12. All 23
+Before the calibration-only EB update, the suite passed 45 tests on Python 3.9 and Python 3.12. All 23
 experiment command-line interfaces accept `--help` from outside the repository.
 Additional seed-42 checks match archived coverage and interval widths at
 `rtol=1e-7`, `atol=1e-8` for scaled exact EB in main Setting 4 and adaptive EB
@@ -60,3 +60,30 @@ threshold of `1e-6`. On Setting 3, the radius-analysis summary agrees with the
 archived coverage, finite widths, and infinite-interval percentages for DRO-CP,
 iso-DRL, and WRCP at all six paper radii. These are one-replication checks,
 not full-table reproductions or assertions of identical optimizer diagnostics.
+
+## Calibration-only EB update (November 23, 2026)
+
+EB now uses one weighted calibration-score quantile for all target observations,
+without kNN, a test-point mass, or an infinite-score atom. The weight-solving
+protocols, training/calibration splits, and tolerance selection are unchanged.
+The historical EB checks above refer to the earlier kNN convention.
+
+The updated suite passed all 49 tests on Python 3.9. New tests verify the common
+quantile, finite cutoffs at high quantile levels, fewer than ten calibration
+observations, the deprecated `K` argument, and rejection of historical kNN
+checkpoints by resumable runners. All nine bundled EB replay cases also passed
+against independently saved calibration-only expectations.
+
+An additional replay checked the first three saved replications in each of all
+twelve manuscript configurations: four low-dimensional settings, three
+high-dimensional settings, the correlated-covariate experiment, and four
+Communities and Crime partitions. All 36 replications matched the frozen
+no-kNN rerun exactly in target coverage and every interval width (maximum
+absolute width error zero), with no fallback. Adaptive tolerances also matched.
+This package check samples the completed 8,000-replication no-kNN rerun; it does
+not repeat all 8,000 weight solves. The updated suite has not been rerun on
+Python 3.12.
+
+In the research workspace, machine-readable reports and the replay script are
+saved under `progress/eb-no-knn-update-20261123/`; the full paired rerun and
+input/source provenance are under `progress/eb-no-knn-20261122/`.

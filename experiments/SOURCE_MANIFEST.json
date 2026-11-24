@@ -87,8 +87,8 @@
     "source": "experiments/simulations/low_dim/computation_time/run_timing.py",
     "destination": "experiments/sensitivity_analysis/computation_time/run_timing.py",
     "source_sha256": "1f646f84b4619c0a891812b2e181d9bde0d618a1f7fdb18ad7c33f793027ffc9",
-    "packaged_sha256": "ed834911fd5ffa0ea2988c729bac126016b92ae5f7970fa4d38e0d70d3593464",
-    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable."
+    "packaged_sha256": "f09acd03a163a86c39fe5fd22720b02075bdf1d5645e95397a0d029047d7554c",
+    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable. Updated EB to use one calibration-only weighted quantile without kNN or test-point mass; retain the original weight-solving protocol."
   },
   {
     "source": "sensitivity_analysis/radius/run_radius_sensitivity.py",
@@ -101,8 +101,8 @@
     "source": "experiments/real_data/communities_and_crime/run_entropy_balancing_grid.py",
     "destination": "experiments/real_data/communities_and_crime/run_entropy_balancing_grid.py",
     "source_sha256": "32706b28d370dd69b81ace1ae8af1a0b0b1fec1462953bd49c6d0ca2d9e6aa13",
-    "packaged_sha256": "29ceb903fa6a76b91d6322d2dab0e673e06bfd5e9fac86e674223b77ed02db9d",
-    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable."
+    "packaged_sha256": "d89dde84bd6aea0fd0f9808e84e2f93435a7dd2e6b38a6f05b1975c27bac4105",
+    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable. Updated EB to use one calibration-only weighted quantile without kNN or test-point mass; retain the original weight-solving protocol. Reject checkpoints with a different quantile convention."
   },
   {
     "source": "experiments/real_data/communities_and_crime/summarize_results.py",
@@ -129,8 +129,8 @@
     "source": "experiments/simulations/low_dim/setting4_large_sample/run_entropy_balancing_scaled.py",
     "destination": "experiments/low_dim/setting4/run_entropy_balancing_scaled.py",
     "source_sha256": "b53c5113cdd0f3737ebcd3a234f5fd578c5534f063d079a40da49584a527fdf8",
-    "packaged_sha256": "95889e9c4c4f2ee7d5dc1345f4b20c1c02ada62a2ed049e420a93b3757b0b4ba",
-    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable."
+    "packaged_sha256": "0ec3e735f335f55b19f2837adb9be42686eb4167717f527fdb25c4b248ce7694",
+    "changes": "Portable imports and paths; remove global warning suppression; CPCG dynamic loader uses the installed package where applicable. Updated EB to use one calibration-only weighted quantile without kNN or test-point mass; retain the original weight-solving protocol."
   },
   {
     "source": "experiments/simulations/kang_schafer/run_cpcg_distributed.py",

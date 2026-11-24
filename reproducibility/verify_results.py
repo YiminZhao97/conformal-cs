@@ -71,7 +71,7 @@ def run(group, dataset, config, cpcg_points=0, original_root=None):
     elif group == "cpcg":
         kw["max_test_points"] = cpcg_points or None
     elif group == "entropy":
-        kw.update({k: config[k] for k in ("moment", "K", "balance_tol")})
+        kw.update({k: config[k] for k in ("moment", "balance_tol")})
     if group == "entropy_adaptive":
         raw = module._benchmark_single((dataset, config["alpha"], tuple(config["balance_tol_grid"])))
     else:

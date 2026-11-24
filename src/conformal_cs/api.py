@@ -129,12 +129,14 @@ def wrcp_intervals(model, X_cal, y_cal, X_test, *, alpha=0.1, rho=0.01,
 
 
 def entropy_balancing_intervals(model, X_cal, y_cal, X_test, *, alpha=0.1,
-                                moment="both", K=10, **kwargs):
-    """Entropy balancing with K-NN test masses and explicit solver diagnostics."""
+                                moment="both", K=None, **kwargs):
+    """EB with one calibration-only weighted quantile for all target points.
+
+    ``K`` is deprecated and ignored. No test-point mass or infinite score is
+    added. Diagnostics include the common cutoff and solved global weights.
+    """
     from ._legacy.entropy_balancing import entropy_balanced_split_conformal_intervals
     _validate(X_cal, y_cal, X_test, alpha)
-    if not isinstance(K, (int, np.integer)) or not 1 <= K <= X_cal.shape[0]:
-        raise ValueError("K must be an integer between 1 and n_cal")
     raw = entropy_balanced_split_conformal_intervals(
         model, X_cal, y_cal, X_test, alpha=alpha, moment=moment, K=K,
         return_info=True, **kwargs)

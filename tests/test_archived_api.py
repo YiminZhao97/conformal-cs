@@ -28,7 +28,7 @@ def split():
     (dro_cp_intervals, "dro_cp", "drocp_rho0.01", {"rho": 0.01}),
     (iso_drl_intervals, "iso_drl", "iso_drl_rho0.01", {"rho": 0.01, "random_state": 42, "optimizer_random_state": None}),
     (wrcp_intervals, "wrcp", "wrcp_rho0.01", {"rho": 0.01, "random_state": None}),
-    (entropy_balancing_intervals, "entropy", "entropy_balancing_both", {"moment": "both", "K": 10}),
+    (entropy_balancing_intervals, "entropy", "entropy_balancing_both", {"moment": "both"}),
 ])
 def test_adapter_matches_saved_intervals(split, function, group, stem, kwargs):
     if group == "entropy":

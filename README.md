@@ -51,7 +51,13 @@ intervals after prediction; target labels are never prediction inputs.
 | DRO-CP | `dro_cp_intervals` | `rho`, divergence |
 | iso-DRL | `iso_drl_intervals` | `rho`, risk split, seed |
 | WRCP | `wrcp_intervals` | `rho`, propensity model, seed |
-| Entropy balancing | `entropy_balancing_intervals` | `optimization` extra; moments, K, tolerance |
+| Entropy balancing | `entropy_balancing_intervals` | `optimization` extra; moments, tolerance |
+
+EB uses one weighted empirical quantile of calibration scores for all target
+observations. It adds neither a test-point mass nor an infinite score. The
+former `K` argument is deprecated and ignored; passing it emits a
+`DeprecationWarning`. The balancing constraints and solver diagnostics are
+unchanged.
 
 See [method details](METHODS.md), including manuscript-specific conventions,
 fallback behavior, and the distinction between the public adapters and exact

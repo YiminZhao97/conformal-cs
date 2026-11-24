@@ -121,7 +121,7 @@ def run_methods(datasets, methods, *, alpha=0.1, rhos=None, adaptive_entropy=Fal
             elif method in {"dro_cp", "iso_drl", "wrcp"}:
                 kwargs["rhos"] = rhos
             elif method == "entropy":
-                kwargs.update(moment="both", K=10, balance_tol=0.0)
+                kwargs.update(moment="both", balance_tol=0.0)
             result = module.run_benchmark(datasets, **kwargs)
         yield method, result
 
@@ -139,6 +139,8 @@ def save_result(output, method, result, metadata, write_legacy=False, adaptive_e
             diagnostics[key] = value
     np.savez_compressed(output / (method + ".npz"), **arrays)
     diagnostics.update(metadata)
+    if method == "entropy":
+        diagnostics["quantile_method"] = result["quantile_method"]
     (output / (method + ".json")).write_text(json.dumps(diagnostics, indent=2) + "\n")
     if write_legacy:
         directory = output / "res"

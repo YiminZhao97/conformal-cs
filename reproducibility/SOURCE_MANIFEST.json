@@ -45,8 +45,8 @@
     "source": "algorithms/entropy_balancing.py",
     "destination": "src/conformal_cs/_legacy/entropy_balancing.py",
     "source_sha256": "90c77f229e60c963319ee0852c625ba68ef28de0cc7201e0a81055cda7b4bf52",
-    "packaged_sha256": "90c77f229e60c963319ee0852c625ba68ef28de0cc7201e0a81055cda7b4bf52",
-    "changes": "Byte-for-byte copy."
+    "packaged_sha256": "d967528f6cc9f76140c4122d1609c56c1ef66f2aa176596177db8cbe371d1fbb",
+    "changes": "Updated EB to use one calibration-only weighted quantile without kNN or test-point mass; retain the original weight-solving protocol."
   },
   {
     "source": "experiments/simulations/kang_schafer/run_benchmark.py",
@@ -87,8 +87,8 @@
     "source": "experiments/simulations/kang_schafer/run_entropy_balancing_benchmark.py",
     "destination": "src/conformal_cs/benchmarks/run_entropy_balancing_benchmark.py",
     "source_sha256": "90a0d53e859c7a14ba5105ae9e779a15c5f1e0a592b2a1c1d88338f61a370206",
-    "packaged_sha256": "f045b5d9024a2154e914d07bca364e1054338784aaba05a03cf68c9f69ef203e",
-    "changes": "Package-relative imports, portable default data path, warnings visible; CPCG uses an isolated backend module."
+    "packaged_sha256": "eaa2878e04cf04da77e7070d672e0fea345b5021e025be1e761a0c935c167f12",
+    "changes": "Package-relative imports, portable default data path, warnings visible; CPCG uses an isolated backend module. Updated EB to use one calibration-only weighted quantile without kNN or test-point mass; retain the original weight-solving protocol."
   },
   {
     "source": "experiments/simulations/kang_schafer/robust_radius_grid.py",
@@ -101,8 +101,8 @@
     "source": "experiments/simulations/high_dim/run_entropy_balancing_adaptive_grid.py",
     "destination": "src/conformal_cs/benchmarks/run_entropy_balancing_adaptive_grid.py",
     "source_sha256": "7f668e8a194619930257acdc4240ec6c9c6cfa5458b7a47e086d551452ddc0cd",
-    "packaged_sha256": "7525845cfff8129923b9a9adcb6d3d516567145d8ff3bab299288a2b8a30d695",
-    "changes": "Package-relative imports only."
+    "packaged_sha256": "dfa107f4d5369b0765f1bf17faaab1df3f77b0e3c006a5174248f852e5ac00b2",
+    "changes": "Package-relative imports only. Updated EB to use one calibration-only weighted quantile without kNN or test-point mass; retain the original weight-solving protocol. Reject checkpoints with a different quantile convention."
   },
   {
     "source": "experiments/simulations/low_dim/setting1/data/data_generator.py",

@@ -23,15 +23,14 @@ from sklearn.linear_model import Ridge
 
 from .._legacy.entropy_balancing import (  # noqa: E402
     entropy_balancing_weights,
-    knn_test_masses,
+    QUANTILE_METHOD,
     moment_features,
-    weighted_quantile_with_infinity,
+    weighted_quantile,
 )
 
 
 PROP_TRAIN = 0.5
 MOMENT = "both"
-K_NEIGHBORS = 10
 METHOD_KEY = "entropy_balancing_adaptive"
 OUTPUT_FILENAME = "entropy_balancing_tolerance_grid_results.npy"
 BALANCE_TOL_GRID = (
@@ -185,19 +184,8 @@ def _benchmark_single(args):
     weights = np.asarray(selection["weights"], dtype=float)
 
     calibration_scores = np.abs(y_cal - model.predict(x_cal))
-    test_masses = knn_test_masses(x_cal, x_test, weights, K=K_NEIGHBORS)
-    augmented_scores = np.append(calibration_scores, np.inf)
-    cutoffs = np.asarray(
-        [
-            weighted_quantile_with_infinity(
-                augmented_scores,
-                np.append(weights, test_mass),
-                alpha,
-            )
-            for test_mass in test_masses
-        ],
-        dtype=float,
-    )
+    cutoff = weighted_quantile(calibration_scores, weights, alpha)
+    cutoffs = np.full(len(x_test), cutoff, dtype=float)
     predictions = np.asarray(model.predict(x_test), dtype=float)
     lower = predictions - cutoffs
     upper = predictions + cutoffs
@@ -255,7 +243,7 @@ def _empty_results(metadata: dict, tolerances: tuple[float, ...], expected: int)
         "ridge_l2_norm": [],
         "alpha": float(metadata["alpha"]),
         "moment": MOMENT,
-        "K": K_NEIGHBORS,
+        "quantile_method": QUANTILE_METHOD,
         "balance_tol_grid": list(tolerances),
         "selection_rule": (
             "smallest grid tolerance with a valid entropy-balancing solution, "
@@ -343,6 +331,8 @@ def run(
     output_path = result_dir / OUTPUT_FILENAME
     if output_path.exists():
         results = np.load(output_path, allow_pickle=True).item()
+        if results.get("quantile_method") != QUANTILE_METHOD:
+            raise ValueError("Saved EB results use a different quantile convention; choose a new result directory")
         saved_grid = tuple(float(value) for value in results["balance_tol_grid"])
         if saved_grid != tolerances:
             raise ValueError(

@@ -51,11 +51,17 @@ change intervals.
   mode. The `None` path used by archived benchmarks is unchanged. Reproducing
   a later radius requires the preceding fits in the archived radius order.
 - **Entropy balancing:** first and raw second moments (`moment="both"`),
-  K=10, and exact moment constraints by default. The archived low-dimensional
-  runs used these settings. High-dimensional runs instead selected the smallest
+  and exact moment constraints by default. One weighted empirical quantile of
+  the calibration scores is used for every target observation, without an
+  appended infinity atom, test-point mass, or sample-size adjustment to the
+  quantile level. `K` is deprecated and ignored. High-dimensional runs select the smallest
   feasible tolerance on a prespecified grid; use the adaptive benchmark runner
   to reproduce those results. Solver status and fallback indicators are
   available in `IntervalResult.diagnostics`.
+
+  The updated EB fixtures come from the completed calibration-only rerun.
+  The earlier kNN results use a different quantile convention. Resumable EB
+  runners reject older result files rather than mixing the two conventions.
 
 Infinite intervals are retained, including in widths and empirical coverage.
 Reported mean widths can therefore be infinite. The archived per-replication

@@ -3,7 +3,7 @@ Benchmark entropy-balanced weighted split conformal prediction.
 
 This script is shared by the Kang-Schafer settings and the heteroskedasticity
 setting. It follows the same source-domain train/calibration split as
-run_benchmark.py, then runs the fast K-NN entropy balancing conformal method.
+run_benchmark.py, then uses a calibration-only entropy-balanced quantile.
 """
 
 import argparse
@@ -21,6 +21,7 @@ from sklearn.linear_model import Ridge
 
 
 from .._legacy.entropy_balancing import (
+    QUANTILE_METHOD,
     entropy_balanced_split_conformal_intervals,
     moment_features,
 )
@@ -43,7 +44,7 @@ def benchmark_single_dataset(
     alpha: float = 0.1,
     prop_train: float = 0.5,
     moment: str = "both",
-    K: int = 10,
+    K: Optional[int] = None,
     balance_tol: float = 0.0,
     balance_feature_indices=None,
 ):
@@ -139,7 +140,7 @@ def run_benchmark(
     alpha: float = 0.1,
     prop_train: float = 0.5,
     moment: str = "both",
-    K: int = 10,
+    K: Optional[int] = None,
     balance_tol: float = 0.0,
     n_jobs: int = 1,
     balance_feature_indices=None,
@@ -149,6 +150,7 @@ def run_benchmark(
     key = method_key or _method_key(moment)
 
     results = {
+        "quantile_method": QUANTILE_METHOD,
         f"{key}_coverage": [],
         f"{key}_width": [],
         f"{key}_widths_all": [],
@@ -166,7 +168,7 @@ def run_benchmark(
     print(f"Running entropy balancing benchmark on {n_simulations} datasets...")
     print(f"Target coverage: {1-alpha:.1%}")
     print(f"Moment constraint: {moment}")
-    print(f"K: {K}")
+    print("Quantile: calibration scores only (no test-point mass)")
     print(f"Balance tolerance: {balance_tol}")
     if balance_feature_indices is None:
         print("Balance covariates: all")
@@ -257,7 +259,7 @@ if __name__ == "__main__":
     parser.add_argument("--result_dir", type=str, default=".")
     parser.add_argument("--moment", type=str, default="both",
                         choices=["mean", "second", "both"])
-    parser.add_argument("--K", type=int, default=10)
+    parser.add_argument("--K", type=int, default=None, help="Deprecated and ignored")
     parser.add_argument("--balance_tol", type=float, default=0.0)
     parser.add_argument(
         "--oracle-shift-support",
@@ -340,7 +342,7 @@ if __name__ == "__main__":
 
     results["alpha"] = metadata["alpha"]
     results["moment"] = args.moment
-    results["K"] = args.K
+    results["quantile_method"] = QUANTILE_METHOD
     results["balance_tol"] = args.balance_tol
     results["method_key"] = method_key or _method_key(args.moment)
     results["method_label"] = method_label

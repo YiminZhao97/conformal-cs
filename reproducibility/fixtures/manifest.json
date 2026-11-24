@@ -1,5 +1,5 @@
 {
-  "description": "Unmodified selected replications and archived outputs; no recomputed expectations.",
+  "description": "Archived inputs and non-EB outputs. EB coverage and widths are imported from the completed calibration-only rerun; covariate-weight and model diagnostics retain their archived values. No package-generated expectations.",
   "cases": [
     {
       "name": "low_dim_setting1_rep0",
@@ -61,10 +61,12 @@
         },
         "entropy": {
           "alpha": 0.1,
-          "expected_sha256": "f82578fda6b0cebd1e3b5404a325fcb1aca7b4e2aedac64b8a2af6484495cff6",
+          "expected_sha256": "3b62f010baf4f5308c59cb6c5c347bab0ab46b6c075d314b0670ef7d0b14deba",
           "moment": "both",
-          "K": 10,
-          "balance_tol": 0.0
+          "balance_tol": 0.0,
+          "quantile_method": "calibration_only",
+          "interval_source": "eb-no-knn-20261122/ld1/paired_results.npz",
+          "interval_source_sha256": "9f4a438c17627b8dd94b8ec73ae39fdd1e120e97b76cd86a0d9562ed52aca6fc"
         }
       }
     },
@@ -128,10 +130,12 @@
         },
         "entropy": {
           "alpha": 0.1,
-          "expected_sha256": "f3688d6fcfc1565103b1836b5ed3bb2d1cd0fbe009ecd4c818fc9ce00029839f",
+          "expected_sha256": "3c2ff560905c315ed8b97e3aed0c75285248b14839fbfa7f23e21d6ce1e33f7d",
           "moment": "both",
-          "K": 10,
-          "balance_tol": 0.0
+          "balance_tol": 0.0,
+          "quantile_method": "calibration_only",
+          "interval_source": "eb-no-knn-20261122/ld1/paired_results.npz",
+          "interval_source_sha256": "9f4a438c17627b8dd94b8ec73ae39fdd1e120e97b76cd86a0d9562ed52aca6fc"
         }
       }
     },
@@ -195,10 +199,12 @@
         },
         "entropy": {
           "alpha": 0.1,
-          "expected_sha256": "fe4307c0b27a585893c1be05278293c21c45f06cc206c0198546672ea03738ed",
+          "expected_sha256": "ce48f27891668fe087d0d7b08bae5e01606ab36d8307dcc38b770899e90a28e3",
           "moment": "both",
-          "K": 10,
-          "balance_tol": 0.0
+          "balance_tol": 0.0,
+          "quantile_method": "calibration_only",
+          "interval_source": "eb-no-knn-20261122/ld1/paired_results.npz",
+          "interval_source_sha256": "9f4a438c17627b8dd94b8ec73ae39fdd1e120e97b76cd86a0d9562ed52aca6fc"
         }
       }
     },
@@ -262,10 +268,12 @@
         },
         "entropy": {
           "alpha": 0.1,
-          "expected_sha256": "ccbd81b53b275f0b631cb549c62f6e23bc94424a6eb5d161cfe61aecfd9307d8",
+          "expected_sha256": "e01a2edb661ab90bc5a75b18fc7e0f11c46999e0c0c8a1f16c13c22b9a0ecdd1",
           "moment": "both",
-          "K": 10,
-          "balance_tol": 0.0
+          "balance_tol": 0.0,
+          "quantile_method": "calibration_only",
+          "interval_source": "eb-no-knn-20261122/ld3/paired_results.npz",
+          "interval_source_sha256": "b345e016ff6c366f8a5d55cdfb390cc12e33a8027009d4241e56ddb4633524c4"
         }
       }
     },
@@ -329,10 +337,12 @@
         },
         "entropy": {
           "alpha": 0.1,
-          "expected_sha256": "eea26535c0f71d6ce4a543ff4ac0032b93c2687fc0975082e238f17d47de5778",
+          "expected_sha256": "c92f6f81395e7a7b74b05b07453826e0bfae6b812da36999dd52553cb29e7f56",
           "moment": "both",
-          "K": 10,
-          "balance_tol": 0.0
+          "balance_tol": 0.0,
+          "quantile_method": "calibration_only",
+          "interval_source": "eb-no-knn-20261122/ld3/paired_results.npz",
+          "interval_source_sha256": "b345e016ff6c366f8a5d55cdfb390cc12e33a8027009d4241e56ddb4633524c4"
         }
       }
     },
@@ -398,8 +408,10 @@
           "alpha": 0.1,
           "expected_sha256": "43edd85e43ea5eab074f9ec3ef57fc34c82e2e74500586aba0c9e4b4ba03fca1",
           "moment": "both",
-          "K": 10,
-          "balance_tol": 0.0
+          "balance_tol": 0.0,
+          "quantile_method": "calibration_only",
+          "interval_source": "eb-no-knn-20261122/ld3/paired_results.npz",
+          "interval_source_sha256": "b345e016ff6c366f8a5d55cdfb390cc12e33a8027009d4241e56ddb4633524c4"
         }
       }
     },
@@ -463,9 +475,8 @@
         },
         "entropy_adaptive": {
           "alpha": 0.1,
-          "expected_sha256": "31e4f506246dfd33c793c02de2b2af299920ab255edb2d17f9faff982ddb7f8c",
+          "expected_sha256": "a365a870c5bdb38e10cfd80c13d622e4fe7d5ab25de7aee0057bdc790b0e9a9b",
           "moment": "both",
-          "K": 10,
           "balance_tol_grid": [
             0.3,
             0.35,
@@ -488,7 +499,10 @@
             2.5,
             3.0,
             3.3
-          ]
+          ],
+          "quantile_method": "calibration_only",
+          "interval_source": "eb-no-knn-20261122/hd1/paired_results.npz",
+          "interval_source_sha256": "bcff54b685f0171d56d91336c9f2007485dba9b022f270788dfd91a8fd8b85bb"
         }
       }
     },
@@ -552,9 +566,8 @@
         },
         "entropy_adaptive": {
           "alpha": 0.1,
-          "expected_sha256": "ccbc3ce38e0bf185204637faad660f1e973e874dd0c21efa265e7f3e91444f2d",
+          "expected_sha256": "bbc9208bb0dc0fe81f9b2d62219cfdaa9e821a791861957148387f68bdd096fc",
           "moment": "both",
-          "K": 10,
           "balance_tol_grid": [
             0.3,
             0.35,
@@ -577,7 +590,10 @@
             2.5,
             3.0,
             3.3
-          ]
+          ],
+          "quantile_method": "calibration_only",
+          "interval_source": "eb-no-knn-20261122/hd1/paired_results.npz",
+          "interval_source_sha256": "bcff54b685f0171d56d91336c9f2007485dba9b022f270788dfd91a8fd8b85bb"
         }
       }
     },
@@ -641,9 +657,8 @@
         },
         "entropy_adaptive": {
           "alpha": 0.1,
-          "expected_sha256": "e4cf1e8725f2ba8e6148ac86cbb4b02bc49975ca5b5bb549cf33663030fa7e3a",
+          "expected_sha256": "d366ec688f2668a6bbef0f6e87e7a9efddd0f147fb9de7ba48188593a1542133",
           "moment": "both",
-          "K": 10,
           "balance_tol_grid": [
             0.3,
             0.35,
@@ -666,7 +681,10 @@
             2.5,
             3.0,
             3.3
-          ]
+          ],
+          "quantile_method": "calibration_only",
+          "interval_source": "eb-no-knn-20261122/hd1/paired_results.npz",
+          "interval_source_sha256": "bcff54b685f0171d56d91336c9f2007485dba9b022f270788dfd91a8fd8b85bb"
         }
       }
     }
@@ -758,6 +776,27 @@
     {
       "path": "experiments/simulations/high_dim/setting1/res/entropy_balancing_tolerance_grid_results.npy",
       "sha256": "ac92273babf1a2c84ea8baa790340ca25fd2edc632b125cf62e1f9941cb8c0bb"
+    },
+    {
+      "path": "eb-no-knn-20261122/ld1/paired_results.npz",
+      "sha256": "9f4a438c17627b8dd94b8ec73ae39fdd1e120e97b76cd86a0d9562ed52aca6fc",
+      "replications": 500,
+      "role": "calibration-only EB coverage and widths",
+      "input_sha256": "0f91358d69feeb72e8300439c62bd20142707a89a6848f11aaa564ddef28ee5e"
+    },
+    {
+      "path": "eb-no-knn-20261122/ld3/paired_results.npz",
+      "sha256": "b345e016ff6c366f8a5d55cdfb390cc12e33a8027009d4241e56ddb4633524c4",
+      "replications": 500,
+      "role": "calibration-only EB coverage and widths",
+      "input_sha256": "024108c3b8b8debd5dc5360585ff6a709c1b2afab6427bd10662f7d4f4e37d7d"
+    },
+    {
+      "path": "eb-no-knn-20261122/hd1/paired_results.npz",
+      "sha256": "bcff54b685f0171d56d91336c9f2007485dba9b022f270788dfd91a8fd8b85bb",
+      "replications": 500,
+      "role": "calibration-only EB coverage and widths",
+      "input_sha256": "d1d7eb574a7872beff930d4d5957b40089204d57cd721b93d37b9ad5c1f1cc05"
     }
   ]
 }

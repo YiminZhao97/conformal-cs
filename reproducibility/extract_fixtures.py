@@ -32,6 +32,8 @@ def sha256(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--original-root", type=Path, required=True)
+    parser.add_argument("--entropy-comparison-root", type=Path,
+                        help="Completed calibration-only rerun supplying current EB expectations")
     parser.add_argument("--settings", nargs="+", default=[
         "low_dim/setting1", "low_dim/setting3", "high_dim/setting1"])
     parser.add_argument("--indices", nargs="+", type=int, default=[0, 1, 2])
@@ -98,8 +100,10 @@ def main():
         manifest["cases"].extend(cases)
         print("Extracted", setting, flush=True)
     (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    if args.entropy_comparison_root is not None:
+        from refresh_entropy_fixtures import refresh
+        refresh(args.output, args.entropy_comparison_root)
 
 
 if __name__ == "__main__":
     main()
-

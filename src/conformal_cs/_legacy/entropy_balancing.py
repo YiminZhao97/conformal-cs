@@ -1,14 +1,13 @@
 """
 Entropy-balanced weighted split conformal prediction.
 
-This module implements the fast K-NN approximation described in the manuscript:
+This module implements calibration-only entropy balancing:
 
 1. Fit one global entropy-balancing weight vector on the calibration covariates
    so weighted calibration moments match test-set moments.
-2. For each test point, approximate its N+1 conformal mass by averaging the
-   global weights of its K nearest calibration neighbors.
-3. Compute a weighted conformal quantile after appending an infinite score with
-   the same point mass as the test point.
+2. Compute one weighted empirical quantile of the calibration scores.
+3. Use this common cutoff for all target observations, without a test-point
+   mass or an appended infinite score.
 
 The main public entry point is:
 
@@ -23,14 +22,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Literal
+import warnings
 
 import cvxpy as cp
 import numpy as np
 from scipy import sparse
-from sklearn.neighbors import NearestNeighbors
 
 
 Moment = Literal["mean", "second", "both"]
+QUANTILE_METHOD = "calibration_only"
 
 
 @dataclass(frozen=True)
@@ -239,8 +239,12 @@ def entropy_balancing_weights(
     return weights
 
 
-def weighted_quantile_with_infinity(scores, weights, alpha: float) -> float:
-    """Weighted split-conformal quantile with an appended +inf score."""
+def weighted_quantile(scores, weights, alpha: float) -> float:
+    """Smallest supplied score whose normalized cumulative weight is >= 1-alpha.
+
+    No additional score or mass is appended, and the quantile level is not
+    adjusted for calibration sample size.
+    """
     scores = np.asarray(scores, dtype=float)
     weights = np.asarray(weights, dtype=float)
 
@@ -267,8 +271,18 @@ def weighted_quantile_with_infinity(scores, weights, alpha: float) -> float:
     return float(sorted_scores[idx])
 
 
+def weighted_quantile_with_infinity(scores, weights, alpha: float) -> float:
+    """Historical helper name; any infinity atom must be supplied by the caller.
+
+    Retained for replaying the earlier kNN results. Current EB uses
+    ``weighted_quantile`` on calibration scores alone.
+    """
+    return weighted_quantile(scores, weights, alpha)
+
+
 def knn_test_masses(X_cal, X_test, global_weights, K: int = 10) -> np.ndarray:
-    """Approximate each test point's N+1 mass by averaging K-NN weights."""
+    """Historical replay helper, unused by the current EB implementation."""
+    from sklearn.neighbors import NearestNeighbors
     X_cal = _as_2d_float_array(X_cal, "X_cal")
     X_test = _as_2d_float_array(X_test, "X_test")
     global_weights = np.asarray(global_weights, dtype=float)
@@ -290,19 +304,26 @@ def entropy_balanced_conformal_quantiles(
     X_cal,
     X_test,
     alpha: float = 0.1,
-    K: int = 10,
+    K: int | None = None,
     moment: Moment = "mean",
     balance_tol: float | np.ndarray = 0.0,
     solver=None,
     verbose: bool = False,
     return_info: bool = False,
 ):
-    """Fast entropy-balanced conformal cutoffs from precomputed scores.
+    """A common entropy-balanced cutoff, repeated for all target observations.
 
-    This function follows the manuscript algorithm directly: solve one global
-    entropy-balancing problem, approximate each test point's mass with K-NN, then
-    compute the weighted quantile of ``scores_cal`` augmented by ``+inf``.
+    Solve one global entropy-balancing problem, then take the weighted
+    empirical quantile of calibration scores alone. ``K`` is deprecated and
+    ignored; it does not enable the historical kNN procedure.
     """
+    if K is not None:
+        warnings.warn(
+            "K is deprecated and ignored: EB now uses a calibration-only "
+            "weighted quantile without kNN or test-point mass.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
     X_cal = _as_2d_float_array(X_cal, "X_cal")
     X_test = _as_2d_float_array(X_test, "X_test")
     scores_cal = np.asarray(scores_cal, dtype=float).reshape(-1)
@@ -318,23 +339,16 @@ def entropy_balanced_conformal_quantiles(
         verbose=verbose,
         return_info=True,
     )
-    test_masses = knn_test_masses(X_cal, X_test, global_weights, K=K)
-
-    cutoffs = np.empty(X_test.shape[0], dtype=float)
-    augmented_scores = np.append(scores_cal, np.inf)
-    for i, w_test in enumerate(test_masses):
-        augmented_weights = np.append(global_weights, w_test)
-        cutoffs[i] = weighted_quantile_with_infinity(
-            augmented_scores,
-            augmented_weights,
-            alpha,
-        )
+    cutoff = weighted_quantile(scores_cal, global_weights, alpha)
+    cutoffs = np.full(X_test.shape[0], cutoff, dtype=float)
 
     if return_info:
         info = {
             "entropy_balance": eb_info,
             "global_weights": global_weights,
-            "test_masses": test_masses,
+            "test_masses": np.zeros(X_test.shape[0], dtype=float),
+            "cutoff": cutoff,
+            "quantile_method": QUANTILE_METHOD,
         }
         return cutoffs, info
     return cutoffs
@@ -346,7 +360,7 @@ def entropy_balanced_split_conformal_intervals(
     Y_cal,
     X_test,
     alpha: float = 0.1,
-    K: int = 10,
+    K: int | None = None,
     moment: Moment = "mean",
     balance_tol: float | np.ndarray = 0.0,
     balance_feature_indices=None,
@@ -354,7 +368,7 @@ def entropy_balanced_split_conformal_intervals(
     verbose: bool = False,
     return_info: bool = False,
 ):
-    """Fast entropy-balanced weighted split conformal intervals.
+    """Entropy-balanced intervals using a calibration-only weighted quantile.
 
     Parameters
     ----------
@@ -367,14 +381,14 @@ def entropy_balanced_split_conformal_intervals(
     alpha
         Miscoverage level.
     K
-        Number of nearest neighbors used to approximate the test-point mass.
+        Deprecated and ignored. No nearest-neighbor mass is computed.
     moment
         Which covariate moments to balance: "mean", "second", or "both".
     balance_tol
         Nonnegative equality relaxation for moment constraints.
     balance_feature_indices
         Optional one-dimensional indices selecting the covariates used for
-        entropy balancing and the K-NN test-mass approximation. Predictions
+        entropy balancing. Predictions
         continue to use all columns in ``X_cal`` and ``X_test``. This supports
         oracle experiments in which the shifted covariates are known.
     solver
@@ -467,7 +481,6 @@ if __name__ == "__main__":
         Y_cal,
         X_test,
         alpha=0.1,
-        K=10,
         moment="both",
         balance_tol=1e-3,
         return_info=True,
