@@ -76,10 +76,16 @@ class SplitDRP_Solver:
         random_state: int = 0,
         prob_clip=(0.1, 0.9),
         sparse_input: bool = False,
+        score_lower_bound: Optional[float] = 0.0,
+        constant_cdf: bool = False,
     ):
         self.alpha = alpha
         self.random_state = random_state
         self.prob_clip = prob_clip
+        if score_lower_bound is not None and not np.isfinite(score_lower_bound):
+            raise ValueError("score_lower_bound must be finite or None")
+        self.score_lower_bound = score_lower_bound
+        self.constant_cdf = constant_cdf
 
         self.sl_pi = (
             sl_pi
@@ -160,6 +166,13 @@ class SplitDRP_Solver:
 
         y_bin = (self._r0_train <= theta).astype(int)
 
+        # Bracket expansion can move beyond the observed score range. In that
+        # case the empirical CDF is constant and a two-class fit is undefined.
+        # Opt in explicitly: the manuscript runners preserve classifier
+        # failures here and their historical median-score fallback.
+        if self.constant_cdf and y_bin.size and np.all(y_bin == y_bin[0]):
+            return np.full(x_new.shape[0], float(y_bin[0]))
+
         # clone template each theta (like refitting SuperLearner each call)
         sl_m = clone(self.sl_m_template)
         sl_m.fit(self._x_train_lab, y_bin)
@@ -215,10 +228,14 @@ class SplitDRP_Solver:
         """
         Finds root of f(theta)=0.
         If f(a) and f(b) don't bracket, expand interval outward (uniroot extendInt="yes" behavior).
+        ``score_lower_bound`` defaults to zero for absolute residuals. Set it
+        to None at construction to allow expansion over signed scores.
         """
         a, b = float(init_bracket[0]), float(init_bracket[1])
-        if a >= b:
-            raise ValueError("init_bracket must satisfy a < b")
+        if not np.isfinite([a, b]).all() or a >= b:
+            raise ValueError("init_bracket must be finite and satisfy a < b")
+        if self.score_lower_bound is not None and a < self.score_lower_bound:
+            raise ValueError("init_bracket starts below score_lower_bound")
 
         fa, fb = self.f(a), self.f(b)
 
@@ -226,7 +243,9 @@ class SplitDRP_Solver:
         expand = 0
         while np.sign(fa) == np.sign(fb) and expand < max_expand:
             width = (b - a)
-            a = max(0.0, a - (expand_factor - 1.0) * width)
+            a = a - (expand_factor - 1.0) * width
+            if self.score_lower_bound is not None:
+                a = max(self.score_lower_bound, a)
             b = b + (expand_factor - 1.0) * width
             fa, fb = self.f(a), self.f(b)
             expand += 1

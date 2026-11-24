@@ -59,6 +59,55 @@ former `K` argument is deprecated and ignored; passing it emits a
 `DeprecationWarning`. The balancing constraints and solver diagnostics are
 unchanged.
 
+## User-specified regression scores
+
+You can supply any already fitted prediction model. With the default absolute
+residual score, it only needs `predict(X)` returning one prediction per row.
+No score or interval callback is needed for the default:
+
+```python
+from conformal_cs import entropy_balancing_intervals
+
+result = entropy_balancing_intervals(model, X_cal, y_cal, X_target, alpha=0.1)
+```
+
+For a custom score, pass two Python functions. For example, squared residuals
+require taking the square root of the calibrated score threshold:
+
+```python
+import numpy as np
+
+def my_score(model, X, y):
+    return (y - model.predict(X)) ** 2
+
+def my_interval(model, X, threshold):
+    prediction = model.predict(X)
+    radius = np.sqrt(threshold)
+    return prediction - radius, prediction + radius
+
+result = entropy_balancing_intervals(
+    model, X_cal, y_cal, X_target, alpha=0.1,
+    score_fn=my_score, interval_fn=my_interval,
+)
+```
+
+`score_fn(model, X, y)` returns finite scores with shape `(n_samples,)`;
+larger values indicate worse conformity. `interval_fn(model, X, threshold)`
+returns `(lower, upper)`, each with shape `(n_samples,)`, representing
+`{y: score_fn(model, x, y) <= threshold}`. The threshold can be scalar or
+one value per row and can be infinite. Both functions must be supplied
+together. Model fitting, including any scale or quantile models used by the
+callbacks, must happen separately from calibration.
+
+This interface is available for SCP, WCP, DRO-CP, iso-DRL, WRCP, EB, and CPCG.
+DRP already accepts precomputed scores in its configured solver; supply those
+scores for both solver splits and pass the matching `interval_fn` to
+`drp_intervals`. See [custom-score details](METHODS.md#custom-regression-scores)
+for DRP, CPCG search bounds, and the supported interval shapes. Run
+`python examples/custom_scores.py` for a complete example with fitted models
+and covariate-dependent interval widths. Classification prediction sets are
+not part of this interface.
+
 See [method details](METHODS.md), including manuscript-specific conventions,
 fallback behavior, and the distinction between the public adapters and exact
 benchmark protocols. Equal numeric robustness radii across different

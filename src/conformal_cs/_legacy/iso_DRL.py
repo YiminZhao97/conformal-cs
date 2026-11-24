@@ -93,6 +93,9 @@ def split_conformal_intervals(
     weights_cal=None,
     weights_test=None,
     clamp_infinite_quantile: bool = True,
+    *,
+    score_fn=None,
+    interval_fn=None,
 ):
     """Residual split-conformal intervals for a fitted regression model.
 
@@ -106,14 +109,15 @@ def split_conformal_intervals(
     if len(Y_cal) == 0:
         raise ValueError("X_cal/Y_cal must contain at least one calibration point.")
 
-    scores = np.abs(Y_cal - model.predict(X_cal))
-    pred_test = model.predict(X_test)
+    from .._scores import RegressionScore
+    score = RegressionScore(score_fn, interval_fn)
+    scores = score.scores(model, X_cal, Y_cal)
 
     if weights_cal is None:
         q = weighted_quantile(scores, 1.0 - alpha, np.ones(len(scores)))
-        lower = pred_test - q
-        upper = pred_test + q
-        return lower, upper, float(2.0 * q)
+        lower, upper = score.intervals(model, X_test, q)
+        width = float(2.0 * q) if score_fn is None else float(np.mean(upper - lower))
+        return lower, upper, width
 
     weights_cal = np.asarray(weights_cal, dtype=float)
     if len(weights_cal) != len(scores):
@@ -132,8 +136,7 @@ def split_conformal_intervals(
         qt = weighted_quantile(scores_aug, 1.0 - alpha, weights_aug)
         q[i] = min(qt, max_score) if clamp_infinite_quantile else qt
 
-    lower = pred_test - q
-    upper = pred_test + q
+    lower, upper = score.intervals(model, X_test, q)
     return lower, upper, float(np.mean(upper - lower))
 
 
@@ -429,6 +432,9 @@ def iso_drl_split_conformal_inference(
     propensity_model: str = "logistic",
     return_info: bool = False,
     optimizer_random_state=None,
+    *,
+    score_fn=None,
+    interval_fn=None,
 ):
     """iso-DRL split conformal intervals for a fitted regression model.
 
@@ -499,7 +505,8 @@ def iso_drl_split_conformal_inference(
         source_for_density = _feature_matrix(X_density_source)
 
     risk_lower, risk_upper, _ = split_conformal_intervals(
-        model, X_interval, Y_interval, X_risk, alpha=alpha
+        model, X_interval, Y_interval, X_risk, alpha=alpha,
+        score_fn=score_fn, interval_fn=interval_fn,
     )
     source_coverage = ((risk_lower <= Y_risk) & (Y_risk <= risk_upper)).astype(float)
     source_miscoverage = 1.0 - source_coverage
@@ -525,7 +532,8 @@ def iso_drl_split_conformal_inference(
         alpha_effective = 0.0
 
     lower, upper, avg_width = split_conformal_intervals(
-        model, X_interval, Y_interval, X_test, alpha=alpha_effective
+        model, X_interval, Y_interval, X_test, alpha=alpha_effective,
+        score_fn=score_fn, interval_fn=interval_fn,
     )
 
     if return_info:

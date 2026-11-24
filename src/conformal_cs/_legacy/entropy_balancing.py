@@ -367,6 +367,9 @@ def entropy_balanced_split_conformal_intervals(
     solver=None,
     verbose: bool = False,
     return_info: bool = False,
+    *,
+    score_fn=None,
+    interval_fn=None,
 ):
     """Entropy-balanced intervals using a calibration-only weighted quantile.
 
@@ -399,7 +402,7 @@ def entropy_balanced_split_conformal_intervals(
     Returns
     -------
     lower, upper, avg_width
-        Symmetric prediction interval endpoints and average interval width.
+        Prediction interval endpoints and average interval width.
     """
     X_cal = _as_2d_float_array(X_cal, "X_cal")
     X_test = _as_2d_float_array(X_test, "X_test")
@@ -424,9 +427,9 @@ def entropy_balanced_split_conformal_intervals(
         X_cal_balance = X_cal[:, selected_features]
         X_test_balance = X_test[:, selected_features]
 
-    cal_pred = np.asarray(model.predict(X_cal), dtype=float).reshape(-1)
-    test_pred = np.asarray(model.predict(X_test), dtype=float).reshape(-1)
-    scores = np.abs(Y_cal - cal_pred)
+    from .._scores import RegressionScore
+    score = RegressionScore(score_fn, interval_fn)
+    scores = score.scores(model, X_cal, Y_cal)
 
     cutoffs, cutoff_info = entropy_balanced_conformal_quantiles(
         scores,
@@ -441,9 +444,8 @@ def entropy_balanced_split_conformal_intervals(
         return_info=True,
     )
 
-    lower = test_pred - cutoffs
-    upper = test_pred + cutoffs
-    widths = 2.0 * cutoffs
+    lower, upper = score.intervals(model, X_test, cutoffs)
+    widths = 2.0 * cutoffs if score_fn is None else upper - lower
 
     avg_width = float(np.mean(widths))
     if return_info:

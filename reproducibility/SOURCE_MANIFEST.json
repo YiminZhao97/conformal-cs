@@ -10,43 +10,43 @@
     "source": "algorithms/wrcp.py",
     "destination": "src/conformal_cs/_legacy/wrcp.py",
     "source_sha256": "bf6b790a2c6e613c2f19a680795cadc495be3ca28569037a1a64f662c433e2d0",
-    "packaged_sha256": "642a75424d31557f821b1bfb4ee6719be876eac770fe126c3012cd44737aa42f",
-    "changes": "Forward explicit random_state to LogisticRegressionCV; default None used by the manuscript runner is unchanged."
+    "packaged_sha256": "ec76503d479d04d51a02c555ef8b0adb3035a9535150a06ce9fe7e01e96661e6",
+    "changes": "Forward explicit random_state to LogisticRegressionCV; default None used by the manuscript runner is unchanged. Add paired regression score/inverse callbacks and shared output validation; preserve default quantiles and widths."
   },
   {
     "source": "algorithms/wcp.py",
     "destination": "src/conformal_cs/_legacy/wcp.py",
     "source_sha256": "22e99281a5137cf0b9275b527511832789213e638f0440fc27674f0984ee078b",
-    "packaged_sha256": "f8e8f99adc2a4587d16c6062dd3f2753bb1ee28fd75eb918565422ba74ceb678",
-    "changes": "Removed unused pandas/matplotlib imports only."
+    "packaged_sha256": "8f81093512f90209b01ed6cf679d13b42d6b77b894f2f2b278977a2db939802a",
+    "changes": "Removed unused pandas/matplotlib imports only. Add paired regression score/inverse callbacks and shared output validation; preserve default quantiles and widths."
   },
   {
     "source": "algorithms/DRO_CP.py",
     "destination": "src/conformal_cs/_legacy/DRO_CP.py",
     "source_sha256": "04957139b8f4f93b79828191e935508bd9f6979292e7bd396b72a9c46d2904e0",
-    "packaged_sha256": "04957139b8f4f93b79828191e935508bd9f6979292e7bd396b72a9c46d2904e0",
-    "changes": "Byte-for-byte copy."
+    "packaged_sha256": "d0b87b065c214a5b8ca65aa54b8d81fe356040ef091c9ba3bdec6189b7cc8363",
+    "changes": "Add paired regression score/inverse callbacks to fixed-radius inference; preserve default quantiles and widths."
   },
   {
     "source": "algorithms/DRP.py",
     "destination": "src/conformal_cs/_legacy/DRP.py",
     "source_sha256": "b308be8e50154f4a2335dd60de6bede607894ed921f6eca65e62ca686c2236a8",
-    "packaged_sha256": "b308be8e50154f4a2335dd60de6bede607894ed921f6eca65e62ca686c2236a8",
-    "changes": "Byte-for-byte copy."
+    "packaged_sha256": "13ff36e511466b326202ab032bc7e4dcab3cdad455553ed9b68749b129155bb6",
+    "changes": "Add configurable score lower bound for signed-score root expansion and opt-in constant CDF handling; defaults preserve the historical classifier failure and benchmark fallback."
   },
   {
     "source": "algorithms/iso_DRL.py",
     "destination": "src/conformal_cs/_legacy/iso_DRL.py",
     "source_sha256": "7e57d624f5073c99288b58a436bdb87c0d45e431761aafdf520b9ea6700fcc97",
-    "packaged_sha256": "b12a24a3b6de928c626c36beee1ccf536b0c87a5d2773feeeb7c63e62407b135",
-    "changes": "Add optional optimizer random state; default None preserves the global NumPy RNG sequence used by manuscript runners."
+    "packaged_sha256": "fdc04b0ba6a46b77c99059b874a143699b11f59a0be596f8d5cab6520bc0d316",
+    "changes": "Add optional optimizer random state; default None preserves the global NumPy RNG sequence used by manuscript runners. Use paired regression score/inverse callbacks in both risk-audit and final intervals; preserve the default risk and quantile conventions."
   },
   {
     "source": "algorithms/entropy_balancing.py",
     "destination": "src/conformal_cs/_legacy/entropy_balancing.py",
     "source_sha256": "90c77f229e60c963319ee0852c625ba68ef28de0cc7201e0a81055cda7b4bf52",
-    "packaged_sha256": "d967528f6cc9f76140c4122d1609c56c1ef66f2aa176596177db8cbe371d1fbb",
-    "changes": "Updated EB to use one calibration-only weighted quantile without kNN or test-point mass; retain the original weight-solving protocol."
+    "packaged_sha256": "32cbf07863eb0f8d18e4f1ac957dbdf1613af3dba8c51328c9367d7bddb92eed",
+    "changes": "Updated EB to use one calibration-only weighted quantile without kNN or test-point mass; retain the original weight-solving protocol. Add paired regression score/inverse callbacks and outcome-unit width diagnostics; preserve the default quantile and weight solver."
   },
   {
     "source": "experiments/simulations/kang_schafer/run_benchmark.py",

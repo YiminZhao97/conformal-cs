@@ -28,6 +28,7 @@ Public entry point:
 from __future__ import annotations
 
 import numpy as np
+from .._scores import RegressionScore
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression, LogisticRegressionCV
 
@@ -115,8 +116,11 @@ def wrcp_intervals(
     rho: float,
     propensity_model: str = "logistic_cv",
     random_state=None,
+    *,
+    score_fn=None,
+    interval_fn=None,
 ):
-    """Weighted robust CP intervals for absolute-residual scores.
+    """Weighted robust CP intervals, using absolute residuals by default.
 
     Parameters
     ----------
@@ -153,16 +157,14 @@ def wrcp_intervals(
     )
 
     # --- calibration scores ---
-    cal_pred = model.predict(X_cal)
-    S = np.abs(Y_cal - cal_pred)
+    score = RegressionScore(score_fn, interval_fn)
+    S = score.scores(model, X_cal, Y_cal)
 
     # --- robust quantile level under KL ball ---
     beta_star = invg_kl(1.0 - alpha, rho)
 
     # --- per-test interval ---
-    test_pred = model.predict(X_test)
-    lower = np.empty(P1)
-    upper = np.empty(P1)
+    cutoffs = np.empty(P1)
 
     # Weighted CP with absolute-residual scores: append +inf to scores and
     # weight; the predicted P(target | x) / P(source | x) ratio at each
@@ -182,8 +184,8 @@ def wrcp_intervals(
         w = np.concatenate([w_cal, [w_test[i]]])
         w_norm = w / np.sum(w)
         q = _weighted_quantile(S_aug, w_norm, beta_star)
-        lower[i] = test_pred[i] - q
-        upper[i] = test_pred[i] + q
+        cutoffs[i] = q
 
+    lower, upper = score.intervals(model, X_test, cutoffs)
     widths = upper - lower
     return lower, upper, widths

@@ -149,6 +149,7 @@ def worst_case_quantile(scores, alpha: float = 0.1, rho: float = 0.1,
 def dro_split_conformal_inference(
     model, X_cal, Y_cal, X_test,
     alpha: float = 0.1, rho: float = 0.1, divergence="chi2", solver=None,
+    *, score_fn=None, interval_fn=None,
 ):
     """Split conformal prediction robustified against an f-divergence ball.
 
@@ -166,16 +167,16 @@ def dro_split_conformal_inference(
     -------
     (lower, upper, avg_width) : arrays of shape (n_test,), (n_test,), scalar.
     """
-    y_hat_cal = model.predict(X_cal)
-    scores = np.abs(np.asarray(Y_cal, dtype=float) - y_hat_cal)
+    from .._scores import RegressionScore
+    score = RegressionScore(score_fn, interval_fn)
+    scores = score.scores(model, X_cal, Y_cal)
 
     q = worst_case_quantile(scores, alpha=alpha, rho=rho,
                             divergence=divergence, solver=solver)
 
-    y_hat_test = model.predict(X_test)
-    lower = y_hat_test - q
-    upper = y_hat_test + q
-    return lower, upper, float(2.0 * q)
+    lower, upper = score.intervals(model, X_test, q)
+    avg_width = float(2.0 * q) if score_fn is None else float(np.mean(upper - lower))
+    return lower, upper, avg_width
 
 
 # ---------------------------------------------------------------------------

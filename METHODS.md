@@ -9,6 +9,75 @@ the resulting intervals. Weight estimation in WCP, WRCP, and entropy balancing
 depends on the supplied batch of target covariates, so changing that batch can
 change intervals.
 
+## Custom regression scores
+
+Except for DRP's preconfigured solver interface, all public adapters accept
+the optional pair `score_fn` and `interval_fn`. Omitting both retains absolute
+residuals and symmetric intervals. Passing only one raises an error.
+
+- `score_fn(model, X, y)` returns a finite NumPy-compatible array of shape
+  `(n_samples,)`. Scores may be negative; larger scores mean worse conformity.
+- `interval_fn(model, X, threshold)` returns a tuple `(lower, upper)`, each an
+  array of shape `(n_samples,)`. It must invert the same score: the interval
+  must equal the score sublevel set at that threshold. A threshold is either
+  a scalar or an array of shape `(n_samples,)`. Handle positive infinity when
+  the calibration method can select an infinite score.
+- Callbacks receive the fitted model unchanged and two-dimensional feature
+  batches. A custom model need not expose `predict` if the callbacks use a
+  different prediction interface. Fit all outcome, scale, and quantile models
+  separately from calibration, and keep callbacks deterministic during a call.
+
+The package checks shapes, finite calibration scores, NaN endpoints, and
+endpoint ordering. It cannot verify the mathematical equivalence of arbitrary
+user callbacks. The interval API supports nonempty connected intervals,
+including asymmetric and one-sided intervals with infinite endpoints. Scores
+whose sublevel sets are empty or disconnected require a different result
+representation and are not supported here. In particular, an unclipped CQR
+score can sometimes produce an empty interval; returning reversed endpoints
+raises an error.
+
+Calibration and robustness corrections operate in **score units**; inversion
+then converts the cutoff to outcome units. A nonlinear score transformation
+can change results when a method interpolates scores (such as SCP's default
+`benchmark` quantile). iso-DRL uses the custom score and inverse for both its
+internal risk audit and final target intervals. EB still computes one common
+score cutoff; a custom inverse can give covariate-dependent outcome widths.
+
+**DRP:** compute your chosen score on the labeled nuisance-training and
+validation splits before configuring the solver, then pass its matching
+inverse to `drp_intervals`:
+
+```python
+solver.set_m_training(X_m, my_score(model, X_m, y_m))
+solver.set_validation(X_val, domain_val,
+                      my_score(model, X_val[domain_val == 0], y_val_source))
+result = drp_intervals(model, X_target, solver=solver,
+                       init_bracket=(score_lo, score_hi), interval_fn=my_interval)
+```
+
+The propensity fit and source/target splits are still required as in
+`examples/drp.py`. There is no `score_fn` argument on `drp_intervals`, because
+that adapter receives a solver with scores already stored, rather than
+calibration outcomes. Set `score_lower_bound=None` when constructing
+`SplitDRP_Solver` for scores that can be negative (or supply their known finite
+lower bound). Its default bound is zero. The root bracket and tolerance must
+use the same score units. You may also construct the solver with
+`constant_cdf=True`: if root expansion leaves the training score range, it
+evaluates the conditional empirical CDF as zero or one instead of fitting a
+classifier with only one class. This is opt-in; the default `False` preserves
+the original classifier failure behavior and the manuscript runner's
+historical fallback. Failed root finding remains an error in the public API.
+
+**CPCG:** the same callbacks are used for calibration and inversion. You can
+set `score_bounds=(lower, upper)` to control the approximate search bracket in
+score units, including negative bounds. With absolute residuals the default
+bracket remains `[0, 2 * max(max_calibration_score, 1e-8)]`. For a custom score
+the lower bound is `min(0, min_calibration_score)` and the upper bound is
+`max_calibration_score + max(score_range, abs(max_calibration_score), 1e-8)`.
+These data-based bounds are a search heuristic; supply a suitable bracket
+when your score requires a wider range. This remains the existing approximate
+backend inversion, not an exact solver.
+
 ## Numerical conventions
 
 - **SCP:** the default `quantile_method="benchmark"` preserves the archived
@@ -27,7 +96,8 @@ change intervals.
   finding fails. `examples/drp.py` demonstrates custom nuisance learners.
 - **CPCG:** default `agnostic` mode uses an intercept basis plus RBF RKHS,
   gamma 12.5, lambda 0.005, approximate inversion (`exact=False`), and the
-  maximum calibration residual as the search upper bound. It uses
+  maximum calibration residual as the backend `S_max` (which the backend
+  doubles for its search upper bound). It uses
   `conditionalconformal==0.0.5`. The two original caching optimizations operate
   on a private backend instance; importing this package does not patch the
   external backend. The public adapter raises on solver failures. Its calls

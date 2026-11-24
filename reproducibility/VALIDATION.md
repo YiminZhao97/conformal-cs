@@ -87,3 +87,24 @@ Python 3.12.
 In the research workspace, machine-readable reports and the replay script are
 saved under `progress/eb-no-knn-update-20261123/`; the full paired rerun and
 input/source provenance are under `progress/eb-no-knn-20261122/`.
+
+## User-specified regression scores (November 23, 2026)
+
+The suite now passes all 95 tests on Python 3.9 (source installation) and
+Python 3.12 (the newly built wheel). The 46 added checks cover explicit versus
+default absolute residuals, signed scores, squared-score interpolation,
+asymmetric covariate-scaled intervals, infinite cutoffs, callback validation,
+iso-DRL's internal risk audit, DRP root expansion, and CPCG score bounds and
+inverse feature shapes. The default, custom-score, and DRP examples run
+successfully. Build, distribution metadata, source, and fixture checks pass.
+
+The suite retains the six public-adapter comparisons against the complete
+low-dimensional Setting 1, replication 0 fixture. Additional core-method
+replays (SCP, WCP, DRP) match all targets in low-dimensional Setting 1 and
+high-dimensional Setting 1, replication 0, with exact coverage and the
+documented width tolerances. DRP's new constant-CDF option is explicitly
+opt-in so default classifier failures and historical benchmark fallbacks
+remain unchanged. These checks do not rerun every manuscript experiment.
+
+Local reports are written to `reproducibility/reports/custom-scores-pytest.xml`,
+`custom-scores-py312-pytest.xml`, and `custom-score-core-replay.json`.

@@ -2,14 +2,14 @@ import numpy as np
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 import random
+from .._scores import RegressionScore
 
-def _compute_weighted_intervals(model, X_cal, Y_cal, X_test, alpha, w_cal, w_test):
-    y_pred_cal = model.predict(X_cal)
-    scores_cal = np.abs(Y_cal - y_pred_cal)
-    y_pred_test = model.predict(X_test)
+def _compute_weighted_intervals(model, X_cal, Y_cal, X_test, alpha, w_cal, w_test,
+                                score_fn=None, interval_fn=None):
+    score = RegressionScore(score_fn, interval_fn)
+    scores_cal = score.scores(model, X_cal, Y_cal)
+    cutoffs = np.empty(len(X_test))
     
-    lower_bounds = []
-    upper_bounds = []
     avg_width = 0
     
     # Compute Weighted Quantile for EACH test point
@@ -31,14 +31,17 @@ def _compute_weighted_intervals(model, X_cal, Y_cal, X_test, alpha, w_cal, w_tes
         q_idx = np.searchsorted(cum_probs, 1 - alpha)
         q_weighted = values[sort_idx][q_idx]
         
-        lower_bounds.append(y_pred_test[i] - q_weighted)
-        upper_bounds.append(y_pred_test[i] + q_weighted)
+        cutoffs[i] = q_weighted
         avg_width += (2 * q_weighted)
 
-    return np.array(lower_bounds), np.array(upper_bounds), avg_width / len(X_test)
+    lower, upper = score.intervals(model, X_test, cutoffs)
+    width = avg_width / len(X_test) if score_fn is None else float(np.mean(upper - lower))
+    return lower, upper, width
 
 # --- Method 2: Logistic Regression Weights ---
-def weighted_split_conformal_inference_logistic(model, X_cal, Y_cal, X_test, alpha, clip_epsilon=0.01):
+def weighted_split_conformal_inference_logistic(model, X_cal, Y_cal, X_test, alpha,
+                                                clip_epsilon=0.01, *,
+                                                score_fn=None, interval_fn=None):
     X_combined = np.vstack([X_cal, X_test])
     y_combined = np.hstack([np.zeros(len(X_cal)), np.ones(len(X_test))])
     
@@ -54,7 +57,8 @@ def weighted_split_conformal_inference_logistic(model, X_cal, Y_cal, X_test, alp
     w_cal = probs_cal / (1 - probs_cal)
     w_test = probs_test / (1 - probs_test)
     
-    return _compute_weighted_intervals(model, X_cal, Y_cal, X_test, alpha, w_cal, w_test)
+    return _compute_weighted_intervals(model, X_cal, Y_cal, X_test, alpha, w_cal, w_test,
+                                       score_fn, interval_fn)
 
 # --- Method 3: Random Forest Weights ---
 def weighted_split_conformal_inference_random_forest(
@@ -67,6 +71,9 @@ def weighted_split_conformal_inference_random_forest(
     random_state=42,
     n_estimators=100,
     min_samples_leaf=10,
+    *,
+    score_fn=None,
+    interval_fn=None,
 ):
     X_combined = np.vstack([X_cal, X_test])
     y_combined = np.hstack([np.zeros(len(X_cal)), np.ones(len(X_test))])
@@ -87,4 +94,5 @@ def weighted_split_conformal_inference_random_forest(
     w_cal = probs_cal / (1 - probs_cal)
     w_test = probs_test / (1 - probs_test)
     
-    return _compute_weighted_intervals(model, X_cal, Y_cal, X_test, alpha, w_cal, w_test)
+    return _compute_weighted_intervals(model, X_cal, Y_cal, X_test, alpha, w_cal, w_test,
+                                       score_fn, interval_fn)
