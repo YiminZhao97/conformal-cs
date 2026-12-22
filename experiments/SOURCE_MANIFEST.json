@@ -52,15 +52,15 @@
     "source": "experiments/simulations/high_dim/setting2/data/data_generator.py",
     "destination": "experiments/high_dim/setting2/data_generator.py",
     "source_sha256": "a3b7e84908a6c92fbd44f19fb39158de43a8189729f2f575e3ad4b4f860854a1",
-    "packaged_sha256": "a3b7e84908a6c92fbd44f19fb39158de43a8189729f2f575e3ad4b4f860854a1",
-    "changes": "Byte-for-byte copy."
+    "packaged_sha256": "a0690afe767e6844781bc9a1c0b388e2249556ca62363a8adfaf53e836e3c07f",
+    "changes": "Set the default shift norm GAMMA to 2.0 for the revised high-dimensional simulations."
   },
   {
     "source": "experiments/simulations/high_dim/setting3/data/data_generator.py",
     "destination": "experiments/high_dim/setting3/data_generator.py",
     "source_sha256": "857e9d8e56ffdaf3c4872e1f0564ad5f2e39aee1fec7c318c9666d2acfd44d66",
-    "packaged_sha256": "857e9d8e56ffdaf3c4872e1f0564ad5f2e39aee1fec7c318c9666d2acfd44d66",
-    "changes": "Byte-for-byte copy."
+    "packaged_sha256": "f1ede1415f9ebd3d2681f34a708f67bf80c83178532d7310a8613de380a303f7",
+    "changes": "Set the default shift norm GAMMA to 2.0 for the revised high-dimensional simulations."
   },
   {
     "source": "experiments/simulations/low_dim/sensitivity_analysis_propensity_score_model/run_propensity_score_sensitivity.py",

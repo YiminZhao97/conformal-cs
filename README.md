@@ -154,6 +154,8 @@ The [experiment guide](experiments/README.md) organizes the research scripts int
 `low_dim/`, `high_dim/`, `real_data/`, and `sensitivity_analysis/`. It includes
 the paper’s four main low-dimensional settings, three high-dimensional settings,
 Communities and Crime, and the sensitivity analyses and appendix variants.
+The [high-dimensional replication guide](experiments/high_dim/README.md)
+uses a shift norm of 1.5 for HD1 and 2.0 for HD2 and HD3.
 
 ```bash
 python -m pip install -c reproducibility/constraints.txt '.[all,experiments]'

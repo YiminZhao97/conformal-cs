@@ -13,8 +13,10 @@ python -m pip install -c reproducibility/constraints.txt '.[all,experiments]'
 | [real_data](real_data/README.md) | Communities and Crime; four median-based domain partitions |
 | [sensitivity_analysis](sensitivity_analysis/README.md) | Propensity models, robustness radii, timing, sample size, and correlated covariates |
 
-The scope follows `manuscript.tex` at Overleaf commit `924c128` (including its
-appendices). [The setting catalog](settings.json) records the original source
+The simulation settings follow `manuscript.tex` at Overleaf commit `53ca927`.
+The [high-dimensional guide](high_dim/README.md) describes the revised HD2
+and HD3 shift norm of 2.0 and the commands to reproduce the tables.
+[The setting catalog](settings.json) records the original source
 paths. Main Setting 4 uses the original `setting4_large_sample` generator; the
 older 500/200 version is under `sensitivity_analysis/setting4_small_sample`.
 The correlated Setting 3 appendix uses the original `setting8` generator under
@@ -54,7 +56,7 @@ python experiments/run_simulation.py --data-dir /tmp/setting3-data/data \
 ```
 
 `--generate-only` writes `data/simulation_datasets.pkl` and `data/metadata.pkl`
-using the setting's original generator. `--write-legacy` additionally writes
+using the setting's current generator. `--write-legacy` additionally writes
 method dictionaries under `res/`, as expected by the sensitivity, plotting, and
 summary scripts. Without that option, results are numeric/string NPZ arrays and
 JSON metadata. Pickle/NumPy object archives should come from your own runs or a
@@ -76,8 +78,8 @@ and previously generated result files are not required by these source files.
 ## Validation scope
 
 `SOURCE_MANIFEST.json` records the origin and hashes of migrated sources.
-All nine retained generators were compared with their original implementations
-on seed 42. Compact independent reference values in
+The seed-42 checks use the original research implementations with the paper's
+parameters, including explicit `gamma=2.0` for HD2 and HD3. Reference values in
 `tests/experiment_reference.json` exercise each design in portable tests.
 See [validation scope](../reproducibility/VALIDATION.md) for package checks and
 archived-result comparisons. These checks do not constitute a full rerun of

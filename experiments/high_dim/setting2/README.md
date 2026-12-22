@@ -1,6 +1,8 @@
 # high_dim/setting2
 
-Generate high-dimensional Setting 2 (nonlinear, homoskedastic) data.
+HD2 applies the exponential function to the first 100 features in the
+conditional mean. The target shift has norm `GAMMA = 2.0` and acts on
+the first 50 features.
 
 The covariate-shift sampler matches the active low-dimensional Settings 1--3:
 an unweighted source is selected from one finite Gaussian population and the
@@ -13,10 +15,10 @@ From the repository root:
 
 ```bash
 python experiments/run_simulation.py --setting high_dim/setting2 \
-  --n-reps 3 --methods core dro_cp iso_drl wrcp entropy --output /tmp/conformal-run
+  --n-reps 3 --methods core dro_cp iso_drl wrcp entropy --output /tmp/conformal-hd2
 ```
 
 Omit `--methods` to include CPCG. Use `--n-reps 500` for the full simulation
 count, `--generate-only` to save data without fitting methods, or
 `--write-legacy` to save data and the result dictionaries used by the analysis
-scripts. See the experiment guide for radius and output options.
+scripts. See the [full replication commands](../README.md#reproduce-the-high-dimensional-tables).

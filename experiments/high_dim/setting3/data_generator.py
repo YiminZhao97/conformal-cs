@@ -16,7 +16,7 @@ import numpy as np
 ALPHA = 0.1
 P = 400
 S = 50
-GAMMA = 3.0
+GAMMA = 2.0
 B = 1.0
 N_TRAIN = 200
 N_CAL = 200

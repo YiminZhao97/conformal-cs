@@ -68,8 +68,11 @@ def generate_datasets(setting, n_reps, seed, data_dir=None):
     kwargs = generator_parameters(generator, generator.generate_single_dataset)
     datasets = [generator.generate_single_dataset(random_state=seed + index, **kwargs)
                 for index in range(n_reps)]
-    return datasets, {"alpha": 0.1, "setting": setting, "n_simulations": n_reps,
-                      "seed_start": seed}
+    metadata = {"alpha": 0.1, "setting": setting, "n_simulations": n_reps,
+                "seed_start": seed}
+    if hasattr(generator, "GAMMA"):
+        metadata["gamma"] = generator.GAMMA
+    return datasets, metadata
 
 
 def load_datasets(data_dir, n_reps):
@@ -211,6 +214,8 @@ def main():
                   "seeds": [int(dataset["seed"]) for dataset in datasets],
                   "n_reps": len(datasets), "alpha": alpha, "fixed_rhos": args.rhos,
                   "entropy_mode": entropy_mode, "entropy_tolerances": entropy_tolerances}
+    if "gamma" in metadata:
+        provenance["gamma"] = metadata["gamma"]
     for method, result in run_methods(datasets, args.methods, alpha=alpha,
                                       rhos=args.rhos, adaptive_entropy=adaptive,
                                       scaled_entropy=entropy_mode == "scaled",

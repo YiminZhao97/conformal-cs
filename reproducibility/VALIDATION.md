@@ -44,9 +44,11 @@ the documented checks to be repeated in another environment.
 
 ## Paper experiment sources
 
-The [experiment catalog](../experiments/README.md) follows the main text and
-appendices of `manuscript.tex` at Overleaf commit `924c128`. All nine retained
-generators match their original research implementations for seed 42. Tests
+The [experiment catalog](../experiments/README.md) originally followed
+`manuscript.tex` at Overleaf commit `924c128`. The historical HD2 and HD3
+checks in this section and the November EB update used a shift norm of 3.0.
+The revised defaults and validation are described below. All nine retained
+generators were checked against the original research implementations for seed 42. Tests
 cover independent reference values, persisted-data generation, the paper’s
 entropy configurations, catalog access, provenance, and output protection.
 These checks do not expand the nine archived method-replay cases above.
@@ -108,3 +110,21 @@ remain unchanged. These checks do not rerun every manuscript experiment.
 
 Local reports are written to `reproducibility/reports/custom-scores-pytest.xml`,
 `custom-scores-py312-pytest.xml`, and `custom-score-core-replay.json`.
+
+## HD2 and HD3 shift norm (December 21, 2026)
+
+The [high-dimensional experiments](../experiments/high_dim/README.md) use
+`GAMMA = 2.0` for HD2 and HD3 and retain 1.5 for HD1. For both revised
+settings, all 500 seeds (42 through 541) yielded identical source, target
+pool, and resampled target arrays to the original generators called with
+explicit `gamma=2.0`. The per-seed distinct target counts, target-pool
+effective sample sizes, and independently computed SCP coverage matched
+the saved simulation results.
+
+At seed 42, the command-line runner also reproduced coverage, finite
+interval counts, and sums of finite widths for 21 configurations in each
+setting. These included EB, the six radii for each of DRO-CP, iso-DRL and
+WRCP, and both adaptive DRO-CP choices. The checks compared coverage and
+counts exactly and used `rtol=1e-7` and `atol=1e-8` for width sums.
+The seed-42 generator references in `tests/experiment_reference.json` use
+the original research generators with the revised shift norm.

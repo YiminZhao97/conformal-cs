@@ -18,9 +18,8 @@ REFERENCE = json.loads((ROOT / "tests/experiment_reference.json").read_text())
 
 @pytest.mark.parametrize("case", REFERENCE, ids=lambda case: case["setting"])
 def test_generator_matches_original_research_values(case, tmp_path):
-    # Values were extracted by running the original research source, before
-    # comparison with the portable entry point. Exercise its persisted-data path
-    # too: older generators have different required arguments and size defaults.
+    # The reference uses the original research generators with the paper's
+    # parameters, including explicit gamma=2.0 for HD2 and HD3.
     datasets, metadata = RUNNER.generate_datasets(case["setting"], 1, case["seed"], tmp_path)
     assert len(datasets) == metadata["n_simulations"] == 1
     assert datasets[0]["seed"] == case["seed"]
@@ -30,6 +29,20 @@ def test_generator_matches_original_research_values(case, tmp_path):
         assert list(values.shape) == reference["shape"]
         np.testing.assert_allclose(values.ravel()[reference["indices"]],
                                    reference["values"], rtol=1e-12, atol=1e-12)
+
+
+@pytest.mark.parametrize("setting,gamma", [
+    ("high_dim/setting1", 1.5),
+    ("high_dim/setting2", 2.0),
+    ("high_dim/setting3", 2.0),
+])
+def test_high_dim_shift_matches_paper_in_both_generation_paths(setting, gamma, tmp_path):
+    memory, meta = RUNNER.generate_datasets(setting, 1, 42)
+    saved, disk_meta = RUNNER.generate_datasets(setting, 1, 42, tmp_path)
+    assert meta["gamma"] == disk_meta["gamma"] == gamma
+    assert np.linalg.norm(disk_meta["shift_eta"]) == pytest.approx(gamma)
+    np.testing.assert_array_equal(memory[0]["x00"], saved[0]["x00"])
+    np.testing.assert_array_equal(memory[0]["y00"], saved[0]["y00"])
 
 
 def test_experiment_source_manifest():
